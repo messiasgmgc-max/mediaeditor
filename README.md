@@ -61,6 +61,7 @@ npm run render:demo:9x16
 | **Templates Keynote** | Composições prontas em 16:9 e 9:16 com transição suave, badges em `translateZ` e SFX analógicos sincronizados | `src/compositions/LuminaKeynoteTemplate.tsx` |
 | **Módulos Criativos Híbridos** | Stickers de papel, setas desenhadas à mão, cards 3D giratórios, popups retrô e HUDs em vidro para edições sobre vídeo real | `src/components/CreativeModules.tsx` |
 | **Legendas IA Palavra por Palavra** | Destaque dinâmico sincronizado ao frame exato da fala para TikTok, Reels e Shorts | `src/components/TikTokCaptions.tsx` |
+| **Narrador Neural Gratuito (IA)** | Vozes neurais PT-BR/EN de estúdio (`AntonioNeural`, `ThalitaMultilingualNeural`) sem API key, com pausas entre atos, controle de velocidade, masterização `-14 LUFS` e timestamps por palavra em 60fps | `pipeline/generate_neural_voice.py` |
 | **Masterização de Voz + Whisper** | Equalização vocal brilhante e definida (`-14 LUFS`), corte opcional de silêncio e transcrição automática em JSON + SRT | `pipeline/process_voice.py` |
 | **SFX Analógicos & Trilha Keynote** | Gerador procedural de foley orgânico (`velvet_air`, `shutter_click`, `kalimba_warm`, `sub_pulse`) e trilha ambiente 48kHz sem copyright | `pipeline/generate_analog_sfx.py` · `pipeline/compose_keynote_bgm.py` |
 | **Blur de Privacidade** | Ocultação automática com blur gaussiano em regiões sensíveis de prints reais antes da animação 3D | `pipeline/sanitize_screens.py` |
@@ -103,13 +104,19 @@ Requer **FFmpeg** e **[uv](https://docs.astral.sh/uv/)** (Python gerenciado auto
 # 1. Regenerar pack de SFX analógicos + trilha Keynote 48kHz livre de direitos
 npm run setup:audio
 
-# 2. Masterizar voz (-14 LUFS) e gerar legendas + timestamps em 60fps
+# 2. Gerar narração neural gratuita (PT-BR) com pausas calmas e timestamps 60fps
+npm run voices   # lista vozes PT-BR disponíveis (antonio, thalita, francisca)
+uv run --project pipeline python pipeline/generate_neural_voice.py \
+  --text "Conheça o MediaEditor. Vídeos em 3D e Liquid Glass com ritmo de estúdio." \
+  --voice antonio --rate +0% --out-dir public/projects/meu_video
+
+# 3. Masterizar sua própria voz (-14 LUFS) e gerar legendas + timestamps em 60fps
 uv run --project pipeline python pipeline/process_voice.py \
   --input caminho/para/voz.mp3 \
   --out-dir public/projects/meu_video \
   --model small --lang pt --fps 60
 
-# 3. Aplicar blur gaussiano em dados sensíveis de prints reais
+# 4. Aplicar blur gaussiano em dados sensíveis de prints reais
 uv run --project pipeline python pipeline/sanitize_screens.py \
   --input raw.png --output clean.png --region 220,10,180,44 --sigma 12
 ```
