@@ -1,0 +1,42 @@
+{
+  "name": "mediaeditor",
+  "version": "1.0.0",
+  "description": "MediaEditor (Lumina 3D Studio) — 3D + Liquid Glass Video Studio powered by Remotion 4, Three.js, FFmpeg, Faster-Whisper, and Procedural Analog Sound Design.",
+  "private": false,
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "site": "node scripts/serve-site.mjs",
+    "typecheck": "tsc --noEmit",
+    "setup:audio": "uv run --project pipeline python pipeline/generate_analog_sfx.py && uv run --project pipeline python pipeline/generate_sfx.py && uv run --project pipeline python pipeline/compose_keynote_bgm.py --duration 30 --out public/music/keynote_bgm.wav",
+    "render:keynote:16x9": "remotion render src/index.ts LuminaKeynote16x9 out/lumina_keynote_16x9.mp4 --codec=h264 --crf=18 --gl=angle --concurrency=6",
+    "render:keynote:9x16": "remotion render src/index.ts LuminaKeynote9x16 out/lumina_keynote_9x16.mp4 --codec=h264 --crf=18 --gl=angle --concurrency=6",
+    "render:demo": "remotion render src/index.ts DemoShowcase out/demo_showcase_16x9.mp4 --codec=h264 --crf=18",
+    "render:demo:9x16": "remotion render src/index.ts DemoShowcaseTikTok out/demo_showcase_9x16.mp4 --codec=h264 --crf=18"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.8.2",
+    "@remotion/captions": "^4.0.547",
+    "@remotion/cli": "^4.0.0",
+    "@remotion/gif": "^4.0.547",
+    "@remotion/google-fonts": "^4.0.0",
+    "@remotion/lottie": "^4.0.547",
+    "@remotion/media-utils": "^4.0.0",
+    "@remotion/motion-blur": "^4.0.547",
+    "@remotion/noise": "^4.0.547",
+    "@remotion/paths": "^4.0.547",
+    "@remotion/shapes": "^4.0.547",
+    "@remotion/three": "^4.0.547",
+    "@remotion/transitions": "^4.0.0",
+    "@types/three": "^0.187.0",
+    "lottie-web": "^5.13.0",
+    "lucide-react": "^0.469.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.0",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "typescript": "^5.7.2"
+  }
+}

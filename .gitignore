@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+pipeline/.venv/
+__pycache__/
+*.pyc
+
+# Rendered video & preview artifacts
+out/
+inbox/
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+
+# Client / private project media & unblurred screenshots
+public/projects/
+public/brands/
+public/music/*.wav
+public/music/*.mp3
+!public/music/.gitkeep
+
+# Local env & OS junk
+.env
+.env.*
+.DS_Store
+Thumbs.db
+*.log
