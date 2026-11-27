@@ -33,6 +33,13 @@ uv run python process_voice.py `
 ```
 
 - Pass `--cut-silence` when editing raw talking-head footage with pauses; omit it when preserving exact user pacing.
+- Or generate a **100% free studio-grade PT-BR/EN neural narrator** (zero API key, calm pacing, exact 60fps word timings + `-14 LUFS` mastering) using `edge-tts`:
+  ```powershell
+  Set-Location "C:\Users\Ivan\DESENV\mediaeditor"
+  uv run --project pipeline python pipeline/generate_neural_voice.py `
+    --script acts.json --voice antonio --rate +0% --out-dir public/projects/<project_slug>
+  ```
+  (Presets: `antonio` = `pt-BR-AntonioNeural`, `thalita` = `pt-BR-ThalitaMultilingualNeural`, `francisca` = `pt-BR-FranciscaNeural`.)
 - Generate/refresh copyright-free analog SFX & Keynote ambient-tech BGM anytime via:
   `npm run setup:audio`
 
