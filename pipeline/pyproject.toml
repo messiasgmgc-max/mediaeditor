@@ -1,0 +1,9 @@
+[project]
+name = "video-studio-pipeline"
+version = "1.0.0"
+description = "Audio cleanup, silence cutting, Faster-Whisper word-level transcription, and procedural SFX generation."
+requires-python = ">=3.11"
+dependencies = [
+    "faster-whisper>=1.1.0",
+    "numpy>=2.0.0",
+]

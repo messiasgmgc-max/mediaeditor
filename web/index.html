@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MediaEditor — 3D &amp; Liquid Glass Video Studio</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-grid"></div>
+
+    <header class="nav glass">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>Media<strong>Editor</strong></span>
+      </div>
+      <nav class="nav-links">
+        <a href="#templates">Templates 3D</a>
+        <a href="#builder">Gerador CLI</a>
+        <a href="#pipeline">Áudio &amp; IA</a>
+        <a
+          class="btn-pill"
+          href="https://github.com/messiasgmgc-max/mediaeditor"
+          target="_blank"
+          rel="noreferrer"
+          >GitHub ↗</a
+        >
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <div class="badge">• REMOTION 4 + THREE.JS + FFMPEG + FASTER-WHISPER</div>
+        <h1>
+          Seu estúdio próprio de vídeos
+          <span class="gradient-text">3D &amp; Liquid Glass</span>.
+        </h1>
+        <p class="subtitle">
+          Clone em qualquer máquina, abra no navegador ou chame direto no Antigravity.
+          Crie apresentações estilo Apple/Samsung Keynote em <strong>16:9</strong> e
+          <strong>9:16</strong> a 60fps — 100% local, sem marca d&apos;água.
+        </p>
+
+        <div class="clone-box glass">
+          <code id="clone-cmd">git clone https://github.com/messiasgmgc-max/mediaeditor.git &amp;&amp; cd mediaeditor &amp;&amp; npm install</code>
+          <button class="copy-btn" data-copy="clone-cmd">Copiar</button>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#builder" class="btn-primary">Montar Comando de Render</a>
+          <a href="#templates" class="btn-ghost">Explorar Templates</a>
+        </div>
+      </section>
+
+      <section id="templates" class="section">
+        <div class="section-head">
+          <h2>Módulos Prontos para Produção</h2>
+          <p>Componentes reutilizáveis de alto nível em React, TypeScript e WebGL.</p>
+        </div>
+        <div class="cards-grid">
+          <article class="card glass tilt-card">
+            <div class="card-tag">WEBGL 3D</div>
+            <h3>iPhone 16 Pro Titanium 3D</h3>
+            <p>
+              Chassi em titânio chanfrado com câmeras Pro, moldura OLED preta concêntrica,
+              Dynamic Island nativa e tela customizável em proporção exata 1:1.
+            </p>
+            <code>src/components/IPhone16Pro3D.tsx</code>
+          </article>
+
+          <article class="card glass tilt-card">
+            <div class="card-tag cyan">LIQUID GLASS 3D</div>
+            <h3>Painel 3D com Rastreio de Cursor</h3>
+            <p>
+              Transforma prints reais de qualquer site/sistema em placas de vidro 3D com
+              inclinação dinâmica, spotlight especular e toasts elevados em Z.
+            </p>
+            <code>src/components/LiquidGlassSlab.tsx</code>
+          </article>
+
+          <article class="card glass tilt-card">
+            <div class="card-tag emerald">ÁUDIO &amp; VOZ IA</div>
+            <h3>Masterização -14 LUFS + Whisper</h3>
+            <p>
+              Limpeza de voz brilhante e definida, transcrição palavra por palavra em 60fps,
+              trilha Keynote procedural e pack de SFX analógicos livres de direitos.
+            </p>
+            <code>pipeline/process_voice.py</code>
+          </article>
+        </div>
+      </section>
+
+      <section id="builder" class="section">
+        <div class="builder glass">
+          <div class="section-head">
+            <h2>Gerador Rápido de Comando</h2>
+            <p>Escolha a composição e o formato para renderizar ou abrir o estúdio visual.</p>
+          </div>
+
+          <div class="controls">
+            <label>
+              <span>Composição</span>
+              <select id="comp-select">
+                <option value="LuminaKeynote16x9">LuminaKeynote16x9 (1920×1080 • 60fps)</option>
+                <option value="LuminaKeynote9x16">LuminaKeynote9x16 (1080×1920 • 60fps)</option>
+                <option value="DemoShowcase">DemoShowcase (YouTube 16:9)</option>
+                <option value="DemoShowcaseTikTok">DemoShowcaseTikTok (Reels/TikTok 9:16)</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Qualidade (CRF)</span>
+              <select id="crf-select">
+                <option value="16">Ultra Master (CRF 16)</option>
+                <option value="18" selected>Alta Definição (CRF 18 — Recomendado)</option>
+                <option value="21">Leve / Rápido (CRF 21)</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Arquivo de Saída</span>
+              <input id="out-input" type="text" value="out/video_final.mp4" />
+            </label>
+          </div>
+
+          <div class="output-block">
+            <pre><code id="render-cmd"></code></pre>
+            <button class="copy-btn" data-copy="render-cmd">Copiar Comando</button>
+          </div>
+
+          <div class="quick-pills">
+            <span>Atalhos úteis:</span>
+            <code>npm run studio</code>
+            <code>npm run setup:audio</code>
+            <code>npm run typecheck</code>
+            <code>npm run site</code>
+          </div>
+        </div>
+      </section>
+
+      <section id="pipeline" class="section">
+        <div class="section-head">
+          <h2>Fluxo Completo em 4 Passos</h2>
+        </div>
+        <div class="steps-grid">
+          <div class="step glass">
+            <span class="step-num">01</span>
+            <h4>Masterize a Voz</h4>
+            <p><code>uv run python pipeline/process_voice.py --input audio.mp3 --out-dir public/projects/meu_video</code></p>
+          </div>
+          <div class="step glass">
+            <span class="step-num">02</span>
+            <h4>Gere SFX &amp; Trilha</h4>
+            <p><code>npm run setup:audio</code> gera foley analógico e trilha Keynote 48kHz sem copyright.</p>
+          </div>
+          <div class="step glass">
+            <span class="step-num">03</span>
+            <h4>Edite ao Vivo</h4>
+            <p><code>npm run studio</code> abre o preview interativo em tempo real no navegador.</p>
+          </div>
+          <div class="step glass">
+            <span class="step-num">04</span>
+            <h4>Exporte 60fps</h4>
+            <p>Renderize em Full HD 16:9 e 9:16 com aceleração WebGL <code>--gl=angle</code>.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      Lumina Studio • Remotion Creative Suite • 100% Local &amp; Open Workflow
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
