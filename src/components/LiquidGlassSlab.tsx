@@ -214,6 +214,7 @@ export const LiquidGlassCard: React.FC<{
 export const LiquidGlassSlab: React.FC<{
   imageSrc?: string;
   children?: React.ReactNode;
+  aspectRatio?: string;
   screenSwitchFrame?: number;
   urlLabel?: string;
   waypoints?: CursorWaypoint[];
@@ -224,6 +225,7 @@ export const LiquidGlassSlab: React.FC<{
 }> = ({
   imageSrc,
   children,
+  aspectRatio = "16 / 10",
   screenSwitchFrame = 0,
   urlLabel,
   waypoints = [],
@@ -294,7 +296,7 @@ export const LiquidGlassSlab: React.FC<{
         style={{
           position: "relative",
           width: "100%",
-          aspectRatio: "16 / 10",
+          aspectRatio,
           transformStyle: "preserve-3d",
           transform: `translate3d(${slabShiftX}px, ${floatY + slabShiftY}px, ${clickPushZ}px) rotateX(${rotX + switchTiltBoost * 0.45}deg) rotateY(${rotY - switchTiltBoost}deg) scale(${switchScale})`,
         }}

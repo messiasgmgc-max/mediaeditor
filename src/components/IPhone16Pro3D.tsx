@@ -15,6 +15,14 @@ export interface IPhone16ProStageProps {
   primaryMetricLabel?: string;
   primaryMetricValue?: string;
   ctaLabel?: string;
+  filterPills?: [string, string, string];
+  miniKpis?: [{ title: string; value: string }, { title: string; value: string }];
+  featureRows?: [
+    { name: string; sub: string; tag: string },
+    { name: string; sub: string; tag: string },
+    { name: string; sub: string; tag: string },
+  ];
+  dockLabels?: [string, string, string, string];
 }
 
 function createRoundedRectShape(w: number, h: number, r: number): THREE.Shape {
@@ -44,6 +52,14 @@ function createMobileScreenTexture(opts: {
   primaryMetricLabel: string;
   primaryMetricValue: string;
   ctaLabel: string;
+  filterPills: [string, string, string];
+  miniKpis: [{ title: string; value: string }, { title: string; value: string }];
+  featureRows: [
+    { name: string; sub: string; tag: string },
+    { name: string; sub: string; tag: string },
+    { name: string; sub: string; tag: string },
+  ];
+  dockLabels: [string, string, string, string];
 }): THREE.CanvasTexture {
   const W = 780;
   const H = 1676;
@@ -147,9 +163,9 @@ function createMobileScreenTexture(opts: {
 
     // Filter Pills
     const pills = [
-      { label: "Visão Geral", x: 44, w: 190, active: true },
-      { label: "16:9 Keynote", x: 248, w: 215, active: false },
-      { label: "9:16 Reels", x: 477, w: 185, active: false },
+      { label: opts.filterPills[0], x: 44, w: 196, active: true },
+      { label: opts.filterPills[1], x: 254, w: 215, active: false },
+      { label: opts.filterPills[2], x: 483, w: 196, active: false },
     ];
     pills.forEach((p) => {
       ctx.fillStyle = p.active ? "#2563EB" : "rgba(30, 41, 59, 0.65)";
@@ -219,8 +235,8 @@ function createMobileScreenTexture(opts: {
       ctx.font = "900 44px 'Inter', 'Segoe UI', sans-serif";
       ctx.fillText(val, x + 28, 892);
     };
-    drawMiniCard(44, "MOTOR 3D + VIDRO", "60 FPS", "#38BDF8");
-    drawMiniCard(400, "MASTERIZAÇÃO", "-14 LUFS", "#34D399");
+    drawMiniCard(44, opts.miniKpis[0].title, opts.miniKpis[0].value, "#38BDF8");
+    drawMiniCard(400, opts.miniKpis[1].title, opts.miniKpis[1].value, "#34D399");
 
     // Emerald Action Button
     const ctaGrad = ctx.createLinearGradient(44, 968, 736, 1062);
@@ -235,12 +251,8 @@ function createMobileScreenTexture(opts: {
     ctx.fillText(opts.ctaLabel, W / 2, 1024);
     ctx.textAlign = "left";
 
-    // Render queue rows
-    const rows = [
-      { name: "Keynote 3D • 16:9", sub: "1920×1080 • H.264 CRF 18", tag: "PRONTO" },
-      { name: "Reels / TikTok • 9:16", sub: "1080×1920 • Legenda IA", tag: "PRONTO" },
-      { name: "Pack SFX Analógico", sub: "48kHz Stereo • Sem Copyright", tag: "ATIVO" },
-    ];
+    // Feature rows
+    const rows = opts.featureRows;
     rows.forEach((row, idx) => {
       const ry = 1100 + idx * 116;
       ctx.fillStyle = "rgba(15, 23, 42, 0.86)";
@@ -275,7 +287,7 @@ function createMobileScreenTexture(opts: {
     ctx.lineWidth = 1.8;
     ctx.stroke();
 
-    const navLabels = ["Studio", "3D", "", "Áudio", "Render"];
+    const navLabels = [opts.dockLabels[0], opts.dockLabels[1], "", opts.dockLabels[2], opts.dockLabels[3]];
     navLabels.forEach((lbl, idx) => {
       const nx = 96 + idx * 147;
       if (idx === 2) {
@@ -573,6 +585,17 @@ export const IPhone16ProStage: React.FC<IPhone16ProStageProps> = ({
   primaryMetricLabel = "Render Engine • Full HD",
   primaryMetricValue = "60 FPS 3D",
   ctaLabel = "Exportar 16:9 & 9:16",
+  filterPills = ["Visão Geral", "16:9 Keynote", "9:16 Reels"],
+  miniKpis = [
+    { title: "MOTOR 3D + VIDRO", value: "60 FPS" },
+    { title: "MASTERIZAÇÃO", value: "-14 LUFS" },
+  ],
+  featureRows = [
+    { name: "Keynote 3D • 16:9", sub: "1920×1080 • H.264 CRF 18", tag: "PRONTO" },
+    { name: "Reels / TikTok • 9:16", sub: "1080×1920 • Legenda IA", tag: "PRONTO" },
+    { name: "Pack SFX Analógico", sub: "48kHz Stereo • Sem Copyright", tag: "ATIVO" },
+  ],
+  dockLabels = ["Studio", "3D", "Áudio", "Render"],
 }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
@@ -587,6 +610,10 @@ export const IPhone16ProStage: React.FC<IPhone16ProStageProps> = ({
         primaryMetricLabel,
         primaryMetricValue,
         ctaLabel,
+        filterPills,
+        miniKpis,
+        featureRows,
+        dockLabels,
       }),
     [
       brandName,
@@ -595,6 +622,10 @@ export const IPhone16ProStage: React.FC<IPhone16ProStageProps> = ({
       primaryMetricLabel,
       primaryMetricValue,
       ctaLabel,
+      filterPills,
+      miniKpis,
+      featureRows,
+      dockLabels,
     ]
   );
 

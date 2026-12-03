@@ -12,7 +12,11 @@
     "render:keynote:16x9": "remotion render src/index.ts LuminaKeynote16x9 out/lumina_keynote_16x9.mp4 --codec=h264 --crf=18 --gl=angle --concurrency=6",
     "render:keynote:9x16": "remotion render src/index.ts LuminaKeynote9x16 out/lumina_keynote_9x16.mp4 --codec=h264 --crf=18 --gl=angle --concurrency=6",
     "render:demo": "remotion render src/index.ts DemoShowcase out/demo_showcase_16x9.mp4 --codec=h264 --crf=18",
-    "render:demo:9x16": "remotion render src/index.ts DemoShowcaseTikTok out/demo_showcase_9x16.mp4 --codec=h264 --crf=18"
+    "render:demo:9x16": "remotion render src/index.ts DemoShowcaseTikTok out/demo_showcase_9x16.mp4 --codec=h264 --crf=18",
+    "render:leads:9x16": "remotion render src/index.ts PhoneCenterLeads9x16 out/phonecenter_leads_9x16.mp4 --codec=h264 --crf=18 --gl=angle --concurrency=6",
+    "render:leads:16x9": "remotion render src/index.ts PhoneCenterLeads16x9 out/phonecenter_leads_16x9.mp4 --codec=h264 --crf=18 --gl=angle --concurrency=6",
+    "qa:stills": "node scripts/qa-stills.mjs",
+    "capture:phonecenter": "node scripts/capture-phonecenter.mjs sec 1440 900 2"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",
