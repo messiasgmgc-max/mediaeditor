@@ -62,6 +62,20 @@ def trim(src: Path, dst: Path) -> float:
     return probe_duration(dst)
 
 
+WARM_MASTER = (
+    "highpass=f=70,equalizer=f=160:t=q:w=1.0:g=1.5,equalizer=f=3000:t=q:w=1.4:g=-1.0,"
+    "equalizer=f=6500:t=q:w=2:g=-2,acompressor=threshold=-20dB:ratio=1.8:attack=20:release=200,"
+    "loudnorm=I=-18:TP=-2:LRA=9"
+)
+
+
+def master_warm(src: Path, out_mp3: Path) -> float:
+    """Masterização quente e macia (voz aveludada, sem brilho exagerado), -18 LUFS."""
+    subprocess.run(["ffmpeg", "-y", "-i", str(src), "-af", WARM_MASTER, "-ar", "48000", "-ac", "2", "-b:a", "192k", str(out_mp3)],
+                   check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    return probe_duration(out_mp3)
+
+
 def load16k(path: Path):
     """Áudio mono 16 kHz em float32 via ffmpeg (evita o decoder do PyAV)."""
     import numpy as np
@@ -111,6 +125,7 @@ def main() -> None:
     ap.add_argument("--fps", type=int, default=60)
     ap.add_argument("--vs", type=Path, default=VS_DEFAULT)
     ap.add_argument("--out-dir", type=Path, required=True)
+    ap.add_argument("--master", choices=["warm", "bright"], default="warm", help="warm = aveludada -18 LUFS; bright = antiga -14 LUFS")
     a = ap.parse_args()
 
     from faster_whisper import WhisperModel
@@ -180,7 +195,7 @@ def main() -> None:
         subprocess.run(["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(lst),
                         "-ar", "48000", "-ac", "2", str(comb)],
                        check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
-        final = master_audio(comb, a.out_dir / "voice_neural.mp3")
+        final = (master_warm if a.master == "warm" else master_audio)(comb, a.out_dir / "voice_neural.mp3")
 
     payload = {"voice": f"VoiceStudio:{a.voice}", "fps": a.fps, "durationSec": round(final, 3),
                "durationInFrames": int(round(final * a.fps)), "acts": act_out, "words": all_words}
