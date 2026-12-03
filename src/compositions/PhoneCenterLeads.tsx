@@ -101,7 +101,7 @@ type SfxName =
   | "paper_slap";
 const Sfx: React.FC<{ name: SfxName; at: number; volume?: number }> = ({ name, at, volume = 0.18 }) => (
   <Sequence from={Math.max(0, Math.round(at))} durationInFrames={70}>
-    <Audio src={staticFile(`sfx_analog/${name}.wav`)} volume={volume} />
+    <Audio src={staticFile(`sfx_analog/${name}.wav`)} volume={volume * 0.4} />
   </Sequence>
 );
 const UiSfx: React.FC<{ name: "pop" | "pop_soft" | "whoosh" | "whoosh_fast" | "ding" | "click" | "type"; at: number; volume?: number }> = ({
@@ -110,7 +110,7 @@ const UiSfx: React.FC<{ name: "pop" | "pop_soft" | "whoosh" | "whoosh_fast" | "d
   volume = 0.16,
 }) => (
   <Sequence from={Math.max(0, Math.round(at))} durationInFrames={70}>
-    <Audio src={staticFile(`sfx/${name}.wav`)} volume={volume} />
+    <Audio src={staticFile(`sfx/${name}.wav`)} volume={volume * 0.4} />
   </Sequence>
 );
 
@@ -860,7 +860,7 @@ const S4Fiado: React.FC = () => {
   const L = (g: number) => g - SCENES.s4;
   const tAbater = L(wf(A, "abater"));
   const tSaldo = L(wf(A, "saldo"));
-  const tRecibo = L(wf(A, "recibo"));
+  const tRecibo = L(wf(A, "comprovante"));
   const reply =
     "✅ *Abatimento registrado!*\n\n👤 João Celulares\n💵 Pago: R$ 300,00\n💳 Saldo: R$ 1.250,00 → *R$ 950,00*";
   const chat = (
@@ -1312,7 +1312,6 @@ const S9Cta: React.FC = () => {
 export const PhoneCenterLeads: React.FC = () => {
   const frame = useCurrentFrame();
   const S = SCENES;
-  const bgmVol = interpolate(frame, [0, 30, S.end - 90, S.end], [0, 0.11, 0.11, 0], clamp);
   return (
     <AbsoluteFill style={{ backgroundColor: C.bg }}>
       <Background />
@@ -1331,8 +1330,9 @@ export const PhoneCenterLeads: React.FC = () => {
       <Progress />
 
       {/* Áudio */}
-      <Audio src={staticFile("projects/phonecenter_leads/voicestudio/voice_neural.mp3")} volume={1} />
-      <Audio src={staticFile("projects/phonecenter_leads/bgm.wav")} volume={bgmVol} />
+      <Audio src={staticFile("projects/phonecenter_leads/voz4/voice_neural.mp3")} volume={1} />
+      {/* Sem trilha sintética: só voz + efeitos discretos. Para usar uma música licenciada,
+          coloque o arquivo em public/music e adicione um <Audio> aqui com volume ~0.06. */}
       <Sfx name="sub_pulse" at={wf("a01_gancho", "fiado")} volume={0.22} />
       <Sfx name="wood_tock" at={wf("a01_gancho", "pensar")} volume={0.2} />
       <Sfx name="velvet_air" at={S.s2} />
