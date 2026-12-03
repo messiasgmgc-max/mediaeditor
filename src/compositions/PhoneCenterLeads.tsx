@@ -556,7 +556,7 @@ const Captions: React.FC = () => {
         }}
       >
         {chunk.words.map((w, i) => {
-          const active = frame >= w.s && frame < w.e + 6;
+          const active = frame >= w.s && frame < Math.min(w.e + 6, chunk.words[i + 1]?.s ?? Infinity);
           const spoken = frame >= w.s;
           return (
             <span
@@ -1331,7 +1331,7 @@ export const PhoneCenterLeads: React.FC = () => {
       <Progress />
 
       {/* Áudio */}
-      <Audio src={staticFile("projects/phonecenter_leads/voice_neural.mp3")} volume={1} />
+      <Audio src={staticFile("projects/phonecenter_leads/voicestudio/voice_neural.mp3")} volume={1} />
       <Audio src={staticFile("projects/phonecenter_leads/bgm.wav")} volume={bgmVol} />
       <Sfx name="sub_pulse" at={wf("a01_gancho", "fiado")} volume={0.22} />
       <Sfx name="wood_tock" at={wf("a01_gancho", "pensar")} volume={0.2} />
