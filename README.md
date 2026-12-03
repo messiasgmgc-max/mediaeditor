@@ -96,6 +96,28 @@ mediaeditor/
 
 ---
 
+## 📲 Vídeo de captação Phone Center (plano Intermediário)
+
+Composição `PhoneCenterLeads` (`src/compositions/PhoneCenterLeads.tsx`), 9:16 e 16:9, ~70s a 60fps:
+gancho do fiado → painel real → bot no WhatsApp → fiado (`abater`), `!checarimei`, `!broadcast` →
+caderno x sistema e migração do MercadoPhone → **Intermediário 7 dias grátis, sem cartão** → CTA `app.phonecenter.tech/assinar`.
+
+Nada é inventado: as telas são capturas reais (`public/brands/phonecenter/screens_hd` e `screens_clean`), os
+textos do bot são os templates do PAINELCELULAR (só nomes/valores são de exemplo, e o vídeo avisa) e os preços
+vêm de `src/lib/planos-config.ts`. O CRM (plano Avançado) fica de fora.
+
+```bash
+npm run capture:phonecenter          # recaptura as seções da /assinar em HD (Chrome + playwright-core)
+npm run qa:stills -- PhoneCenterLeads9x16 300,1300,2330,3500,4150 qa_leads/v
+npm run render:leads:9x16
+npm run render:leads:16x9
+```
+
+Narração: `public/projects/phonecenter_leads/acts.json` → `pipeline/generate_neural_voice.py`; a linha do tempo
+das palavras fica em `src/data/phonecenter_leads_timeline.ts` e todas as animações sincronizam pela palavra falada.
+
+---
+
 ## 🎙️ Pipeline de Áudio, Voz IA e Privacidade
 
 Requer **FFmpeg** e **[uv](https://docs.astral.sh/uv/)** (Python gerenciado automaticamente):
