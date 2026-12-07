@@ -15,6 +15,8 @@
     "render:demo:9x16": "remotion render src/index.ts DemoShowcaseTikTok out/demo_showcase_9x16.mp4 --codec=h264 --crf=18",
     "render:leads:9x16": "remotion render src/index.ts PhoneCenterLeads9x16 out/phonecenter_leads_9x16.mp4 --codec=h264 --crf=18 --gl=angle --concurrency=6",
     "render:leads:16x9": "remotion render src/index.ts PhoneCenterLeads16x9 out/phonecenter_leads_16x9.mp4 --codec=h264 --crf=18 --gl=angle --concurrency=6",
+    "clipe": "node scripts/clipe.mjs",
+    "clipe:demo": "uv run --project pipeline python pipeline/compose_clipe_demo.py --out out/clipe_demo.wav --compassos 16 && node scripts/clipe.mjs out/clipe_demo.wav --pasta clipe_demo --letra docs/clipe_demo_letra.txt --na-batida --titulo \"Mundo de Blocos\" --artista \"MediaEditor\"",
     "qa:stills": "node scripts/qa-stills.mjs",
     "capture:phonecenter": "node scripts/capture-phonecenter.mjs sec 1440 900 2"
   },

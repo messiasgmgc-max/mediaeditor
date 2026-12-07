@@ -31,9 +31,35 @@ import {
   CIENCIA_CEU_LULA_FRAMES,
 } from "./compositions/CienciaCeuNoturno";
 
+import {
+  VoxelLyric,
+  VOXEL_LYRIC_FPS,
+  calcularVoxelLyric,
+} from "./compositions/VoxelLyric";
+
+/** Clipe de letra em blocos: mesma composição nos três formatos. */
+const FORMATOS_CLIPE = [
+  { id: "VoxelLyric9x16", width: 1080, height: 1920 },
+  { id: "VoxelLyric16x9", width: 1920, height: 1080 },
+  { id: "VoxelLyric1x1", width: 1080, height: 1080 },
+];
+
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      {FORMATOS_CLIPE.map((f) => (
+        <Composition
+          key={f.id}
+          id={f.id}
+          component={VoxelLyric}
+          durationInFrames={240}
+          fps={VOXEL_LYRIC_FPS}
+          width={f.width}
+          height={f.height}
+          defaultProps={{ pasta: "clipe_demo" }}
+          calculateMetadata={calcularVoxelLyric}
+        />
+      ))}
       <Composition
         id="PhoneCenterLeads9x16"
         component={PhoneCenterLeads}

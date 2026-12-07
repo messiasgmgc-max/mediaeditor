@@ -96,6 +96,38 @@ mediaeditor/
 
 ---
 
+## 🎵 Clipe de letra em blocos 3D (para qualquer música)
+
+Composição `VoxelLyric` (`src/compositions/VoxelLyric.tsx`): a letra entra palavra por palavra, no tempo da
+música, dentro de um mundo de blocos 3D com dois personagens próprios (Téo e Lia). Seis cenas se revezam
+sozinhas (pôr do sol com balão de fala, passeio, palavra gigante, coração visto de cima, ilha flutuante e final),
+com a câmera pulsando na batida.
+
+```bash
+npm run clipe:demo                      # gera uma musiquinha de exemplo e renderiza o clipe dela
+
+npm run clipe -- "C:/musicas/minha.mp3" --tema sertanejo --titulo "Minha Música" --artista "Fulano"
+```
+
+O comando ouve a voz com o Faster-Whisper (tempo de cada palavra), descobre o BPM, grava
+`public/projects/<pasta>/lyric.json` e renderiza em `out/clipe_<pasta>_<formato>.mp4`.
+
+| Opção | Para quê |
+|---|---|
+| `--tema` | `romantico`, `sertanejo`, `festa` (funk/pop), `gospel`, `rock` (rock/trap), `lofi` |
+| `--formato` | `9x16` (padrão), `16x9`, `1x1` ou `todos` |
+| `--letra letra.txt` | usa a sua letra, um verso por linha; o Whisper só dá o tempo (corrige palavra ouvida errada) |
+| `--na-batida` | não ouve a voz: solta a letra do `--letra` no ritmo (instrumental) |
+| `--inicio 42 --fim 78` | recorta um trecho da música, em segundos |
+| `--modelo medium` | entende melhor voz cantada (mais lento na primeira vez) |
+| `--so-preparar` / `--so-render` | para revisar o `lyric.json` antes de renderizar |
+
+Para ajustar na mão: edite o `lyric.json` (texto e tempo de cada palavra; `"cena": "blocos"` em uma linha força
+a cena dali em diante) e rode `npm run clipe -- --so-render --pasta <pasta>`. Temas ficam em `src/voxel/themes.ts`.
+Use só músicas que você tem direito de publicar.
+
+---
+
 ## 📲 Vídeo de captação Phone Center (plano Intermediário)
 
 Composição `PhoneCenterLeads` (`src/compositions/PhoneCenterLeads.tsx`), 9:16 e 16:9, ~70s a 60fps:
