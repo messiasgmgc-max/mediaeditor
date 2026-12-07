@@ -10,6 +10,7 @@ import {
   sorteio,
 } from "./geometry";
 import { glifo, limparParaBlocos, medirPalavra } from "./pixelFont";
+import { materiaisDoTema } from "./texturas";
 import { Particula, Tema } from "./themes";
 
 type V3 = [number, number, number];
@@ -19,9 +20,12 @@ export const Malha: React.FC<{
   chave: string;
   caixas: () => Caixa[];
   brilho?: boolean;
-}> = ({ chave, caixas, brilho }) => {
+  /** com tema, as caixas que têm `tx` ganham a estampa pixelada */
+  tema?: Tema;
+}> = ({ chave, caixas, brilho, tema }) => {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const geo = useMemo(() => geometriaDeCaixas(caixas()), [chave]);
+  if (tema) return <mesh geometry={geo} material={materiaisDoTema(tema)} />;
   return (
     <mesh geometry={geo}>
       {brilho ? (
@@ -345,6 +349,8 @@ export type FormaTerreno = "campo" | "margem" | "coracao" | "palco";
 function caixasTerreno(forma: FormaTerreno, tema: Tema): Caixa[] {
   const rnd = sorteio(forma.length * 977 + tema.nome.length * 131);
   const c: Caixa[] = [];
+  /** tom por cima da estampa: só escurece um pouco, bloco a bloco */
+  const sombra = () => misturar("#ffffff", "#000000", rnd() * 0.16);
   const tom = (base: string) => {
     const r = rnd();
     return r < 0.5 ? misturar(base, "#000000", r * 0.16) : misturar(base, "#ffffff", (r - 0.5) * 0.2);
@@ -363,23 +369,24 @@ function caixasTerreno(forma: FormaTerreno, tema: Tema): Caixa[] {
     for (let x = -15; x <= 15; x++) {
       for (let z = -9; z <= 4; z++) {
         const morro = z < -5 && rnd() < 0.35 ? 1 : 0;
-        c.push({ p: [x, -0.5 + morro * 0.5, z], s: [1, 1 + morro, 1], c: tom(tema.grama) });
+        c.push({ p: [x, -0.5 + morro, z], s: [1, 1, 1], c: sombra(), tx: "grama" });
+        if (morro) c.push({ p: [x, -0.5, z], s: [1, 1, 1], c: sombra(), tx: "terra" });
         if (Math.abs(z) > 1.4) flores(x, z, 0.16);
       }
     }
-    c.push({ p: [0, -1.6, -2.5], s: [31, 1.2, 14], c: tema.terra });
+    c.push({ p: [0, -1.6, -2.5], s: [31, 1.2, 14], c: "#ffffff", tx: "terra" });
   } else if (forma === "margem") {
     for (let x = -12; x <= 12; x++) {
       for (let z = -2; z <= 12; z++) {
         // beirada irregular
         if (z === -2 && rnd() < 0.45) continue;
-        c.push({ p: [x, -0.5, z], s: [1, 1, 1], c: tom(tema.grama) });
+        c.push({ p: [x, -0.5, z], s: [1, 1, 1], c: sombra(), tx: "grama" });
         if (z > 0.8 || Math.abs(x) > 2) flores(x, z, 0.14);
       }
     }
-    c.push({ p: [0, -1.6, 5], s: [25, 1.2, 15], c: tema.terra });
+    c.push({ p: [0, -1.6, 5], s: [25, 1.2, 15], c: "#ffffff", tx: "terra" });
     // água até o horizonte
-    c.push({ p: [0, -0.72, -32], s: [140, 0.3, 60], c: tema.agua });
+    c.push({ p: [0, -0.72, -32], s: [140, 0.3, 60], c: "#ffffff", tx: "agua" });
     for (let i = 0; i < 46; i++) {
       const x = (rnd() - 0.5) * 60;
       const z = -4 - rnd() * 40;
@@ -393,12 +400,12 @@ function caixasTerreno(forma: FormaTerreno, tema: Tema): Caixa[] {
         const hy = (-z / R) * 1.15 + 0.15;
         if (!dentroDoCoracao(hx, hy)) continue;
         const borda = !dentroDoCoracao(hx * 1.14, (hy - 0.05) * 1.14 + 0.05);
-        c.push({ p: [x, -0.5, z], s: [1, 1, 1], c: borda ? tom(tema.flor[0]) : tom(tema.grama) });
+        c.push({ p: [x, -0.5, z], s: [1, 1, 1], c: borda ? tom(tema.flor[0]) : sombra(), tx: borda ? "ruido" : "grama" });
         if (!borda && Math.hypot(x, z) > 1.8) flores(x, z, 0.2);
         // miolo de terra afunilando
-        if (dentroDoCoracao(hx * 1.3, hy * 1.3)) c.push({ p: [x, -1.5, z], s: [1, 1, 1], c: tom(tema.terra) });
-        if (dentroDoCoracao(hx * 1.9, hy * 1.9)) c.push({ p: [x, -2.5, z], s: [1, 1, 1], c: tom(tema.terra) });
-        if (dentroDoCoracao(hx * 3.2, hy * 3.2)) c.push({ p: [x, -3.5, z], s: [1, 1, 1], c: tom(tema.terra) });
+        if (dentroDoCoracao(hx * 1.3, hy * 1.3)) c.push({ p: [x, -1.5, z], s: [1, 1, 1], c: sombra(), tx: "terra" });
+        if (dentroDoCoracao(hx * 1.9, hy * 1.9)) c.push({ p: [x, -2.5, z], s: [1, 1, 1], c: sombra(), tx: "terra" });
+        if (dentroDoCoracao(hx * 3.2, hy * 3.2)) c.push({ p: [x, -3.5, z], s: [1, 1, 1], c: sombra(), tx: "terra" });
       }
     }
   } else {
@@ -408,8 +415,8 @@ function caixasTerreno(forma: FormaTerreno, tema: Tema): Caixa[] {
       for (let z = -7; z <= 7; z++) {
         const hx = (x / 5) * 1.15;
         const hy = (-z / 5) * 1.15 + 0.15;
-        if (dentroDoCoracao(hx, hy)) c.push({ p: [x, -0.75, z], s: [1, 0.5, 1], c: tom(misturar(cor, "#ffffff", 0.35)) });
-        if (dentroDoCoracao(hx * 1.5, hy * 1.5)) c.push({ p: [x, -0.25, z], s: [1, 0.5, 1], c: tom(cor) });
+        if (dentroDoCoracao(hx, hy)) c.push({ p: [x, -0.75, z], s: [1, 0.5, 1], c: tom(misturar(cor, "#ffffff", 0.35)), tx: "ruido" });
+        if (dentroDoCoracao(hx * 1.5, hy * 1.5)) c.push({ p: [x, -0.25, z], s: [1, 0.5, 1], c: tom(cor), tx: "ruido" });
       }
     }
   }
@@ -417,12 +424,12 @@ function caixasTerreno(forma: FormaTerreno, tema: Tema): Caixa[] {
 }
 
 export const Terreno: React.FC<{ forma: FormaTerreno; tema: Tema }> = ({ forma, tema }) => (
-  <Malha chave={`terreno-${forma}-${tema.nome}`} caixas={() => caixasTerreno(forma, tema)} />
+  <Malha tema={tema} chave={`terreno-${forma}-${tema.nome}`} caixas={() => caixasTerreno(forma, tema)} />
 );
 
 function caixasArvore(tema: Tema, semente: number): Caixa[] {
   const rnd = sorteio(semente * 7919 + 13);
-  const c: Caixa[] = [{ p: [0, 1.6, 0], s: [0.7, 3.2, 0.7], c: tema.tronco }];
+  const c: Caixa[] = [{ p: [0, 1.6, 0], s: [0.7, 3.2, 0.7], c: "#ffffff", tx: "tronco" }];
   const r = 2.1;
   for (let x = -2; x <= 2; x++) {
     for (let y = -2; y <= 2; y++) {
@@ -434,7 +441,8 @@ function caixasArvore(tema: Tema, semente: number): Caixa[] {
         c.push({
           p: [x, 4.2 + y, z],
           s: [1, 1, 1],
-          c: k < 0.5 ? misturar(tema.folha, "#ffffff", k * 0.4) : misturar(tema.folha, "#000000", (k - 0.5) * 0.3),
+          c: misturar("#ffffff", "#000000", k * 0.24),
+          tx: "folha",
         });
       }
     }
@@ -449,7 +457,7 @@ export const Arvore: React.FC<{ tema: Tema; semente: number; posicao: V3; escala
   escala = 1,
 }) => (
   <group position={posicao} scale={escala}>
-    <Malha chave={`arvore-${tema.nome}-${semente}`} caixas={() => caixasArvore(tema, semente)} />
+    <Malha tema={tema} chave={`arvore-${tema.nome}-${semente}`} caixas={() => caixasArvore(tema, semente)} />
   </group>
 );
 
