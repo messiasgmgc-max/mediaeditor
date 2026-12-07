@@ -4,7 +4,8 @@ import { TipoCena, Tema } from "./themes";
 export type Palavra = { t: string; s: number; e: number };
 
 /** Uma linha da letra (um verso curto). */
-export type Linha = { s: number; e: number; palavras: Palavra[]; cena?: TipoCena };
+/** `cena` força a cena dali em diante: uma do roteiro (TipoCena) ou o nome de um cenário (ex.: "snow_aurora"). */
+export type Linha = { s: number; e: number; palavras: Palavra[]; cena?: TipoCena | string };
 
 /** O arquivo `public/projects/<pasta>/lyric.json`, gerado por pipeline/prepare_lyric.py. */
 export type DadosDaMusica = {
@@ -20,7 +21,7 @@ export type DadosDaMusica = {
 };
 
 export type Cena = {
-  tipo: TipoCena;
+  tipo: TipoCena | string;
   inicio: number;
   fim: number;
   linhas: Linha[];
@@ -63,7 +64,7 @@ export function planejarCenas(dados: DadosDaMusica, tema: Tema): Cena[] {
   const cenas: Cena[] = grupos.map((grupo, i) => {
     const pedida = grupo[0].cena;
     const ultimo = i === grupos.length - 1 && grupos.length > 1;
-    const tipo: TipoCena =
+    const tipo: TipoCena | string =
       pedida ?? (ultimo ? "final" : tema.roteiro[i % tema.roteiro.length]);
     return {
       tipo,

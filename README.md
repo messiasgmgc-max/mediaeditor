@@ -98,10 +98,10 @@ mediaeditor/
 
 ## 🎵 Clipe de letra em blocos 3D (para qualquer música)
 
-Composição `VoxelLyric` (`src/compositions/VoxelLyric.tsx`): a letra entra palavra por palavra, no tempo da
-música, dentro de um mundo de blocos 3D com dois personagens próprios (Téo e Lia). Seis cenas se revezam
-sozinhas (pôr do sol com balão de fala, passeio, palavra gigante, coração visto de cima, ilha flutuante e final),
-com a câmera pulsando na batida.
+Composição `VoxelLyric` (`src/compositions/VoxelLyric.tsx`): a letra cai palavra por palavra, no tempo da
+música, em blocos 3D texturizados, dentro de um mundo voxel com dois personagens articulados. O clipe é dirigido
+por uma **timeline** (`scenes[]`): cada cena escolhe cenário, skins, pose, câmera e versos. Sem timeline, ela é
+montada sozinha a partir da letra, seguindo o roteiro do tema.
 
 ```bash
 npm run clipe:demo                      # gera uma musiquinha de exemplo e renderiza o clipe dela
@@ -122,8 +122,30 @@ O comando ouve a voz com o Faster-Whisper (tempo de cada palavra), descobre o BP
 | `--modelo medium` | entende melhor voz cantada (mais lento na primeira vez) |
 | `--so-preparar` / `--so-render` | para revisar o `lyric.json` antes de renderizar |
 
-Para ajustar na mão: edite o `lyric.json` (texto e tempo de cada palavra; `"cena": "blocos"` em uma linha força
-a cena dali em diante) e rode `npm run clipe -- --so-render --pasta <pasta>`. Temas ficam em `src/voxel/themes.ts`.
+Para ajustar na mão: edite o `lyric.json` (texto e tempo de cada palavra; `"cena": "snow_aurora"` em uma linha
+força o cenário dali em diante) e rode `npm run clipe -- --so-render --pasta <pasta>`. O tema (`src/voxel/themes.ts`)
+define a ordem das cenas do roteiro automático.
+
+**Timeline (controle central).** Para dirigir cena a cena, passe `--timeline arquivo.json` ou salve o arquivo como
+`public/projects/<pasta>/timeline.json` (exemplo pronto: `docs/voxel_timeline_exemplo.json`):
+
+```bash
+npm run clipe -- --so-render --pasta clipe_demo --timeline docs/voxel_timeline_exemplo.json
+```
+
+| Campo da cena | Valores |
+|---|---|
+| `startFrame`, `durationInFrames` | em quadros (30 fps) |
+| `environmentPreset` | `sunset_lake`, `snow_aurora`, `cherry_island`, `aquarium_underwater`, `diorama_rooms` |
+| `character1Skin`, `character2Skin` | caminho de uma skin 64x64 dentro de `public/` (ex.: `voxel-assets/entity/player/wide/steve.png`); `/slim/` no caminho usa braço de 3px |
+| `pose` | `idle`, `sitting_swing`, `walking_holding_hands`, `looking_at_each_other`, `jumping`, `lying_heart` |
+| `cameraPreset` | `orbit`, `top_down_heart`, `vertical_pan`, `close_up` |
+| `lyrics3D[]` | `text`, `startFrame` (quadro absoluto), `wordFrames[]`, `endFrame`, `textures[]` (PNGs de `voxel-assets/block/`) |
+| `room` | só em `diorama_rooms`: andar do casal (0 a 2) |
+
+Cenas seguidas no mesmo cenário emendam pose e câmera com `spring()`, sem corte. Módulos em `src/voxel/`:
+`VoxelCharacter.tsx` (rig e poses), `VoxelEnvironment.tsx` (cenários, luz, névoa, partículas), `VoxelTypography.tsx`
+(letras em blocos), `VoxelCamera.tsx` e `timeline.ts`. Texturas vêm de `public/voxel-assets` (ver `manifest.json`).
 Use só músicas que você tem direito de publicar.
 
 ---

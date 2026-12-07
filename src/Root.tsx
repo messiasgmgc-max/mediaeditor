@@ -36,6 +36,7 @@ import {
   VOXEL_LYRIC_FPS,
   calcularVoxelLyric,
 } from "./compositions/VoxelLyric";
+import { SkinPreview } from "./compositions/SkinPreview";
 
 /** Clipe de letra em blocos: mesma composição nos três formatos. */
 const FORMATOS_CLIPE = [
@@ -47,6 +48,14 @@ const FORMATOS_CLIPE = [
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="SkinPreview"
+        component={SkinPreview}
+        durationInFrames={120}
+        fps={30}
+        width={1600}
+        height={900}
+      />
       {FORMATOS_CLIPE.map((f) => (
         <Composition
           key={f.id}

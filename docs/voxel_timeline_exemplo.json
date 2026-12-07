@@ -1,0 +1,193 @@
+{
+  "bpm": 112.0,
+  "beatOffset": 0.491,
+  "scenes": [
+    {
+      "startFrame": 0,
+      "durationInFrames": 197,
+      "environmentPreset": "sunset_lake",
+      "character1Skin": "voxel-assets/entity/player/wide/steve.png",
+      "character2Skin": "voxel-assets/entity/player/slim/alex.png",
+      "pose": "sitting_swing",
+      "cameraPreset": "orbit",
+      "lyrics3D": [
+        {
+          "text": "Liga o som",
+          "startFrame": 79,
+          "wordFrames": [
+            79,
+            95,
+            111
+          ]
+        },
+        {
+          "text": "Aumenta o volume",
+          "startFrame": 143,
+          "wordFrames": [
+            143,
+            159,
+            175
+          ]
+        }
+      ]
+    },
+    {
+      "startFrame": 197,
+      "durationInFrames": 145,
+      "environmentPreset": "sunset_lake",
+      "character1Skin": "voxel-assets/entity/player/wide/steve.png",
+      "character2Skin": "voxel-assets/entity/player/slim/alex.png",
+      "pose": "walking_holding_hands",
+      "cameraPreset": "close_up",
+      "lyrics3D": [
+        {
+          "text": "Qualquer música",
+          "startFrame": 208,
+          "wordFrames": [
+            208,
+            224
+          ]
+        },
+        {
+          "text": "Vira um mundo de blocos",
+          "startFrame": 256,
+          "wordFrames": [
+            256,
+            272,
+            288,
+            304,
+            320
+          ]
+        }
+      ]
+    },
+    {
+      "startFrame": 342,
+      "durationInFrames": 128,
+      "environmentPreset": "cherry_island",
+      "character1Skin": "voxel-assets/entity/player/wide/steve.png",
+      "character2Skin": "voxel-assets/entity/player/slim/alex.png",
+      "pose": "looking_at_each_other",
+      "cameraPreset": "orbit",
+      "lyrics3D": [
+        {
+          "text": "Cada palavra",
+          "startFrame": 352,
+          "wordFrames": [
+            352,
+            368
+          ],
+          "textures": [
+            "voxel-assets/block/pink_wool.png",
+            "voxel-assets/block/cherry_planks.png"
+          ]
+        },
+        {
+          "text": "Cai no tempo certo",
+          "startFrame": 400,
+          "wordFrames": [
+            400,
+            417,
+            433,
+            449
+          ]
+        }
+      ]
+    },
+    {
+      "startFrame": 470,
+      "durationInFrames": 145,
+      "environmentPreset": "snow_aurora",
+      "character1Skin": "voxel-assets/entity/player/wide/kai.png",
+      "character2Skin": "voxel-assets/entity/player/slim/zuri.png",
+      "pose": "lying_heart",
+      "cameraPreset": "top_down_heart",
+      "lyrics3D": [
+        {
+          "text": "Escolhe o tema",
+          "startFrame": 481,
+          "wordFrames": [
+            481,
+            497,
+            513
+          ]
+        },
+        {
+          "text": "E aperta o play",
+          "startFrame": 545,
+          "wordFrames": [
+            545,
+            561,
+            577,
+            593
+          ]
+        }
+      ]
+    },
+    {
+      "startFrame": 615,
+      "durationInFrames": 161,
+      "environmentPreset": "aquarium_underwater",
+      "character1Skin": "voxel-assets/entity/player/wide/kai.png",
+      "character2Skin": "voxel-assets/entity/player/slim/zuri.png",
+      "pose": "jumping",
+      "cameraPreset": "orbit",
+      "lyrics3D": [
+        {
+          "text": "Do sertanejo ao rock",
+          "startFrame": 625,
+          "wordFrames": [
+            625,
+            642,
+            658,
+            674
+          ]
+        },
+        {
+          "text": "Do gospel ao funk",
+          "startFrame": 706,
+          "wordFrames": [
+            706,
+            722,
+            738,
+            754
+          ]
+        }
+      ]
+    },
+    {
+      "startFrame": 776,
+      "durationInFrames": 298,
+      "environmentPreset": "diorama_rooms",
+      "character1Skin": "voxel-assets/entity/player/wide/steve.png",
+      "character2Skin": "voxel-assets/entity/player/slim/alex.png",
+      "pose": "sitting_swing",
+      "cameraPreset": "vertical_pan",
+      "room": 2,
+      "lyrics3D": [
+        {
+          "text": "É só trocar a música",
+          "startFrame": 786,
+          "wordFrames": [
+            786,
+            802,
+            818,
+            834,
+            850
+          ]
+        },
+        {
+          "text": "E o clipe sai pronto",
+          "startFrame": 883,
+          "wordFrames": [
+            883,
+            899,
+            915,
+            931,
+            947
+          ]
+        }
+      ]
+    }
+  ]
+}

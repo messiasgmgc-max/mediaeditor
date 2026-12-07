@@ -15,9 +15,12 @@
  *   --pasta     nome da pasta em public/projects (padrão: o nome do arquivo)
  *   --so-preparar   só gera o lyric.json (para revisar a letra antes de renderizar)
  *   --so-render     pula a preparação e renderiza a pasta que já existe
+ *   --timeline  arquivo .json com o roteiro das cenas (cenário, skins, pose, câmera, versos).
+ *               Sem ele, vale public/projects/<pasta>/timeline.json ou o roteiro automático do tema
+ *   --skin1 / --skin2   skins do casal no roteiro automático (caminho dentro de public/)
  */
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { basename, dirname, extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -89,7 +92,12 @@ if (opcoes["so-preparar"]) {
 
 mkdirSync(join(raiz, "out"), { recursive: true });
 const propsArquivo = join(raiz, "out", `clipe_${pasta}.props.json`);
-writeFileSync(propsArquivo, JSON.stringify(opcoes.tema ? { pasta, tema } : { pasta }));
+const props = { pasta };
+if (opcoes.tema) props.tema = tema;
+if (opcoes.timeline) props.timeline = JSON.parse(readFileSync(resolve(opcoes.timeline), "utf8"));
+if (opcoes.skin1) props.character1Skin = opcoes.skin1;
+if (opcoes.skin2) props.character2Skin = opcoes.skin2;
+writeFileSync(propsArquivo, JSON.stringify(props));
 
 const formatos = opcoes.formato === "todos" ? ["9x16", "16x9", "1x1"] : [opcoes.formato || "9x16"];
 const cli = join(raiz, "node_modules", "@remotion", "cli", "remotion-cli.js");
