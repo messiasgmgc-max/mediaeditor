@@ -147,10 +147,114 @@ export function voxelComposite(chave: string, camadas: Camada[]): THREE.Texture 
   return t;
 }
 
+/**
+ * Textura recortada (folhas) com um fundo sólido no lugar dos furos: para usar
+ * a estampa em blocos cheios, como as letras 3D, sem enxergar através deles.
+ */
+export function voxelOnColor(caminho: string, fundo: string): THREE.Texture {
+  const chave = `fundo:${caminho}#${fundo}`;
+  const pronta = texturas.get(chave);
+  if (pronta) return pronta;
+  const img = imagemDe(caminho);
+  const lado = img.width;
+  const tela = document.createElement("canvas");
+  tela.width = tela.height = lado;
+  const ctx = tela.getContext("2d")!;
+  ctx.fillStyle = fundo;
+  ctx.fillRect(0, 0, lado, lado);
+  ctx.drawImage(img, 0, 0, lado, lado, 0, 0, lado, lado);
+  const t = configurar(new THREE.CanvasTexture(tela), false);
+  texturas.set(chave, t);
+  return t;
+}
+
+/**
+ * A mesma skin com os olhos fechados (para o personagem piscar). Acha os olhos nas
+ * fileiras 3-4 do rosto (pixels que fogem do tom de pele), pinta a pálpebra com a
+ * cor da pele e deixa um risco de cílios escuro embaixo.
+ */
+export function voxelSkinBlink(caminho: string): THREE.Texture {
+  return voxelSkinVariant(caminho, { blink: true });
+}
+
+/** A skin com bochechas rosadas (2 pixels sob cada olho), para o visual fofo. */
+export function voxelSkinBlush(caminho: string): THREE.Texture {
+  return voxelSkinVariant(caminho, { blush: true });
+}
+
+/**
+ * Variantes do rosto pintadas num canvas: `blink` fecha os olhos (fileiras 3-4: pálpebra
+ * da cor da pele e um risco de cílios embaixo); `blush` pinta as bochechas de rosa na
+ * fileira 5, logo abaixo dos olhos, só onde o pixel é pele (cabelo e boca ficam).
+ */
+export function voxelSkinVariant(caminho: string, opcoes: { blink?: boolean; blush?: boolean }): THREE.Texture {
+  const chave = `rosto:${opcoes.blink ? "b" : ""}${opcoes.blush ? "r" : ""}:${caminho}`;
+  const pronta = texturas.get(chave);
+  if (pronta) return pronta;
+  const img = imagemDe(caminho);
+  const tela = document.createElement("canvas");
+  tela.width = img.width;
+  tela.height = img.height;
+  const ctx = tela.getContext("2d")!;
+  ctx.drawImage(img, 0, 0);
+  const k = img.width / 64; // skins HD (128, 256...) mantêm a proporção
+  const px = ctx.getImageData(8 * k, 8 * k, 8 * k, 8 * k);
+  const ler = (x: number, y: number): [number, number, number, number] => {
+    const i = ((y * k) * px.width + x * k) * 4;
+    return [px.data[i], px.data[i + 1], px.data[i + 2], px.data[i + 3]];
+  };
+  const pintar = (x: number, y: number, c: [number, number, number]) => {
+    for (let dy = 0; dy < k; dy++)
+      for (let dx = 0; dx < k; dx++) {
+        const i = ((y * k + dy) * px.width + x * k + dx) * 4;
+        px.data[i] = c[0];
+        px.data[i + 1] = c[1];
+        px.data[i + 2] = c[2];
+        px.data[i + 3] = 255;
+      }
+  };
+  // tom de pele: mediana das fileiras acima e abaixo dos olhos
+  const amostras: Array<[number, number, number]> = [];
+  for (const y of [1, 2, 5, 6])
+    for (let x = 1; x <= 6; x++) {
+      const c = ler(x, y);
+      if (c[3] > 200) amostras.push([c[0], c[1], c[2]]);
+    }
+  const lum = (c: number[]) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  amostras.sort((a, b) => lum(a) - lum(b));
+  const pele = amostras[Math.floor(amostras.length / 2)] ?? [200, 160, 130];
+  const distancia = (c: number[]) => Math.hypot(c[0] - pele[0], c[1] - pele[1], c[2] - pele[2]);
+  const longe = (c: number[]) => distancia(c) > 55;
+  if (opcoes.blush) {
+    const rosa = [255, 120, 150];
+    for (const x of [1, 2, 5, 6]) {
+      const c = ler(x, 5);
+      if (c[3] < 200 || distancia(c) > 70) continue;
+      const forca = x === 1 || x === 6 ? 0.62 : 0.4; // mais forte na maçã do rosto
+      pintar(x, 5, [0, 1, 2].map((i) => Math.round(c[i] + (rosa[i] - c[i]) * forca)) as [number, number, number]);
+    }
+  }
+  if (opcoes.blink) {
+    const cilio: [number, number, number] = [pele[0] * 0.48, pele[1] * 0.42, pele[2] * 0.4].map(Math.round) as [number, number, number];
+    for (let x = 1; x <= 6; x++) {
+      const olhoEmCima = longe(ler(x, 3));
+      const olhoEmBaixo = longe(ler(x, 4));
+      if (olhoEmCima) pintar(x, 3, pele);
+      if (olhoEmBaixo || olhoEmCima) pintar(x, 4, cilio);
+    }
+  }
+  ctx.putImageData(px, 8 * k, 8 * k);
+  const t = configurar(new THREE.CanvasTexture(tela), false);
+  texturas.set(chave, t);
+  return t;
+}
+
 /** Texturas em tons de cinza que o jogo pinta por bioma: aqui, a cor de cada uma. */
 export const TINTAS: Record<string, string> = {
   "voxel-assets/block/grass_block_top.png": "#86b84f",
   "voxel-assets/block/short_grass.png": "#86b84f",
+  "voxel-assets/block/fern.png": "#5b8a3c",
+  "voxel-assets/block/vine.png": "#4f8f2f",
   "voxel-assets/block/oak_leaves.png": "#5f9a35",
   "voxel-assets/block/spruce_leaves.png": "#7fb08a",
   "voxel-assets/block/lily_pad.png": "#3f8f2f",

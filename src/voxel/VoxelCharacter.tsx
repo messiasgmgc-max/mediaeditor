@@ -1,7 +1,8 @@
 import React, { useMemo } from "react";
 import { spring, useCurrentFrame, useVideoConfig } from "remotion";
 import * as THREE from "three";
-import { voxelTexture } from "./assets";
+import { voxelSkinVariant, voxelTexture } from "./assets";
+import { BEVEL, arredondar } from "./rounded";
 
 /**
  * Personagem articulado no layout de skin 64x64 (camada base + camada externa
@@ -21,24 +22,27 @@ const PX = 1 / 16;
 /**
  * Caixa com o UV "desdobrado" da skin: (u, v) é o canto de cima à esquerda do
  * bloco de textura da peça; `folga` engorda a caixa (camada externa).
+ * `linha0` corta um pedaço da peça (braço/perna em duas partes): as faces de lado
+ * pegam só as fileiras [linha0, linha0 + h) da textura; topo e base continuam os da peça.
  */
-function caixaDeSkin(w: number, h: number, d: number, u: number, v: number, folga = 0): THREE.BoxGeometry {
+function caixaDeSkin(w: number, h: number, d: number, u: number, v: number, folga = 0, linha0 = 0): THREE.BoxGeometry {
   const g = new THREE.BoxGeometry((w + folga * 2) * PX, (h + folga * 2) * PX, (d + folga * 2) * PX);
   const uv = g.getAttribute("uv") as THREE.BufferAttribute;
+  const y = v + d + linha0;
   // ordem das faces do BoxGeometry: +x, -x, +y, -y, +z, -z
   const faces: Array<[number, number, number, number, boolean]> = [
-    [u + d + w, v + d, d, h, false], // +x: lado esquerdo do personagem
-    [u, v + d, d, h, false], //          -x: lado direito
-    [u + d, v, w, d, false], //          +y: topo
-    [u + d + w, v, w, d, true], //       -y: base (espelhada na vertical)
-    [u + d, v + d, w, h, false], //      +z: frente
-    [u + d + w + d, v + d, w, h, false], // -z: costas
+    [u + d + w, y, d, h, false], // +x: lado esquerdo do personagem
+    [u, y, d, h, false], //          -x: lado direito
+    [u + d, v, w, d, false], //      +y: topo
+    [u + d + w, v, w, d, true], //   -y: base (espelhada na vertical)
+    [u + d, y, w, h, false], //      +z: frente
+    [u + d + w + d, y, w, h, false], // -z: costas
   ];
-  faces.forEach(([x, y, lw, lh, virar], f) => {
+  faces.forEach(([x, yy, lw, lh, virar], f) => {
     const x0 = x / 64;
     const x1 = (x + lw) / 64;
-    const cima = 1 - y / 64;
-    const baixo = 1 - (y + lh) / 64;
+    const cima = 1 - yy / 64;
+    const baixo = 1 - (yy + lh) / 64;
     const [a, b] = virar ? [baixo, cima] : [cima, baixo];
     uv.setXY(f * 4, x0, a);
     uv.setXY(f * 4 + 1, x1, a);
@@ -49,44 +53,89 @@ function caixaDeSkin(w: number, h: number, d: number, u: number, v: number, folg
   return g;
 }
 
-type Peca = { base: THREE.BoxGeometry; capa: THREE.BoxGeometry };
-type Pecas = { cabeca: Peca; tronco: Peca; bracoD: Peca; bracoE: Peca; pernaD: Peca; pernaE: Peca; braco: number };
+type Peca = { base: THREE.BufferGeometry; capa: THREE.BufferGeometry };
+/** braço/perna em duas partes: de cima (ombro/quadril até cotovelo/joelho) e de baixo */
+type Membro = { sup: Peca; inf: Peca };
+type Pecas = { cabeca: Peca; tronco: Peca; bracoD: Membro; bracoE: Membro; pernaD: Membro; pernaE: Membro; braco: number };
 
 const pecasPorModelo = new Map<SkinModel, Pecas>();
+
+/** chanfro das peças (as menores ganham um raio menor, para não virar cilindro) */
+const RAIO_GRANDE = BEVEL;
+const RAIO_MEMBRO = 0.026;
 
 function pecasDe(modelo: SkinModel): Pecas {
   const prontas = pecasPorModelo.get(modelo);
   if (prontas) return prontas;
   const braco = modelo === "slim" ? 3 : 4;
-  const peca = (w: number, h: number, d: number, u: number, v: number, cu: number, cv: number, folga: number): Peca => ({
-    base: caixaDeSkin(w, h, d, u, v),
-    capa: caixaDeSkin(w, h, d, cu, cv, folga),
+  const peca = (w: number, h: number, d: number, u: number, v: number, cu: number, cv: number, folga: number, raio: number, linha0 = 0): Peca => ({
+    base: arredondar(caixaDeSkin(w, h, d, u, v, 0, linha0), raio),
+    capa: arredondar(caixaDeSkin(w, h, d, cu, cv, folga, linha0), raio),
+  });
+  const membro = (w: number, u: number, v: number, cu: number, cv: number): Membro => ({
+    sup: peca(w, 6, 4, u, v, cu, cv, 0.25, RAIO_MEMBRO, 0),
+    inf: peca(w, 6, 4, u, v, cu, cv, 0.25, RAIO_MEMBRO, 6),
   });
   const pecas: Pecas = {
-    cabeca: peca(8, 8, 8, 0, 0, 32, 0, 0.5),
-    tronco: peca(8, 12, 4, 16, 16, 16, 32, 0.25),
-    bracoD: peca(braco, 12, 4, 40, 16, 40, 32, 0.25),
-    bracoE: peca(braco, 12, 4, 32, 48, 48, 48, 0.25),
-    pernaD: peca(4, 12, 4, 0, 16, 0, 32, 0.25),
-    pernaE: peca(4, 12, 4, 16, 48, 0, 48, 0.25),
+    cabeca: peca(8, 8, 8, 0, 0, 32, 0, 0.5, RAIO_GRANDE),
+    tronco: peca(8, 12, 4, 16, 16, 16, 32, 0.25, RAIO_GRANDE),
+    bracoD: membro(braco, 40, 16, 40, 32),
+    bracoE: membro(braco, 32, 48, 48, 48),
+    pernaD: membro(4, 0, 16, 0, 32),
+    pernaE: membro(4, 16, 48, 0, 48),
     braco,
   };
   pecasPorModelo.set(modelo, pecas);
   return pecas;
 }
 
-const materiais = new Map<string, { base: THREE.Material; capa: THREE.Material }>();
+type Mats = { base: THREE.Material; capa: THREE.Material; piscando: THREE.Material };
+const materiais = new Map<string, Mats>();
 
-function materiaisDe(skinPath: string) {
-  const prontos = materiais.get(skinPath);
+/** Pele levemente acetinada: o chanfro pega um fio de brilho da luz principal. */
+const PELE = { roughness: 0.62, metalness: 0 };
+
+/** A textura do corpo: a skin original ou, no modo fofo, com as bochechas rosadas. */
+const mapaDe = (skinPath: string, fofo: boolean) => (fofo ? voxelSkinVariant(skinPath, { blush: true }) : voxelTexture(skinPath));
+
+function materiaisDe(skinPath: string, fofo = false): Mats {
+  const chave = `${skinPath}|${fofo ? 1 : 0}`;
+  const prontos = materiais.get(chave);
   if (prontos) return prontos;
-  const map = voxelTexture(skinPath);
-  const par = {
-    base: new THREE.MeshStandardMaterial({ map, roughness: 0.92, metalness: 0 }),
+  const map = mapaDe(skinPath, fofo);
+  const par: Mats = {
+    base: new THREE.MeshStandardMaterial({ map, ...PELE }),
     // camada externa: recorte por alfa (sem ordenar transparência) e visível por dentro
-    capa: new THREE.MeshStandardMaterial({ map, roughness: 0.92, metalness: 0, alphaTest: 0.5, side: THREE.DoubleSide }),
+    capa: new THREE.MeshStandardMaterial({ map, ...PELE, alphaTest: 0.5, side: THREE.DoubleSide }),
+    piscando: new THREE.MeshStandardMaterial({ map: voxelSkinVariant(skinPath, { blink: true, blush: fofo }), ...PELE }),
   };
-  materiais.set(skinPath, par);
+  materiais.set(chave, par);
+  return par;
+}
+
+/**
+ * Variante dos materiais: translúcida (some aos poucos), tingida (vulto escuro) e/ou com
+ * luz própria (silhueta fantasma que brilha na neblina).
+ */
+const materiaisVariantes = new Map<string, { base: THREE.MeshStandardMaterial; capa: THREE.MeshStandardMaterial }>();
+
+function materiaisVariante(skinPath: string, translucido: boolean, tinta: string | undefined, brilho: number, fofo = false) {
+  const chave = `${skinPath}|${translucido ? 1 : 0}|${tinta ?? ""}|${brilho > 0 ? 1 : 0}|${fofo ? 1 : 0}`;
+  const prontos = materiaisVariantes.get(chave);
+  if (prontos) return prontos;
+  const map = mapaDe(skinPath, fofo);
+  const extra = {
+    ...PELE,
+    color: tinta ?? "#ffffff",
+    transparent: translucido,
+    depthWrite: !translucido,
+    ...(brilho > 0 ? { emissive: new THREE.Color(tinta ?? "#ffffff"), emissiveMap: map, emissiveIntensity: brilho } : {}),
+  };
+  const par = {
+    base: new THREE.MeshStandardMaterial({ map, ...extra }),
+    capa: new THREE.MeshStandardMaterial({ map, ...extra, alphaTest: 0.5, side: THREE.DoubleSide }),
+  };
+  materiaisVariantes.set(chave, par);
   return par;
 }
 
@@ -114,6 +163,14 @@ export type Joints = {
   rootPitch: number;
   /** achata/estica na vertical (aterrissagem do pulo) */
   stretch: number;
+  /** cotovelo: positivo dobra o antebraço para a frente */
+  armLBend?: number;
+  armRBend?: number;
+  /** joelho: positivo dobra a canela para trás */
+  legLBend?: number;
+  legRBend?: number;
+  /** inclina só o tronco para a frente (curvar, se encolher) */
+  spinePitch?: number;
 };
 
 export const REST: Joints = {
@@ -341,10 +398,11 @@ export function stageCouple(pose: PoseName, anchors: StageAnchors, ctx: PoseCont
   };
 }
 
-const mixJoints = (a: Joints, b: Joints, k: number): Joints => {
+export const mixJoints = (a: Joints, b: Joints, k: number): Joints => {
   const r = { ...b };
-  (Object.keys(b) as Array<keyof Joints>).forEach((j) => {
-    r[j] = mix(a[j], b[j], k);
+  const chaves = new Set([...Object.keys(a), ...Object.keys(b)]) as Set<keyof Joints>;
+  chaves.forEach((j) => {
+    r[j] = mix(a[j] ?? 0, b[j] ?? 0, k);
   });
   return r;
 };
@@ -359,14 +417,147 @@ export function blendStaging(de: CoupleStaging, para: CoupleStaging, k: number):
   return { a: um(de.a, para.a), b: um(de.b, para.b), focus: mixV(de.focus, para.focus, k) };
 }
 
+/* ───────────────────────── Movimento secundário ───────────────────────── */
+
+/** Atraso do cabelo (camada externa da cabeça) e da roupa (camada externa do tronco), em radianos. */
+export type Secondary = { hairPitch: number; hairRoll: number; clothPitch: number; clothRoll: number };
+
+const SEM_BALANCO: Secondary = { hairPitch: 0, hairRoll: 0, clothPitch: 0, clothRoll: 0 };
+
+/**
+ * Cabelo e roupa seguem o corpo por uma mola (spring): o que o corpo fez nos últimos
+ * quadros e a mola ainda não "alcançou" vira atraso, com o quique da própria mola.
+ * `amostra(f)` devolve a marcação do personagem no quadro f (função pura do tempo).
+ */
+export function secondaryMotion(
+  amostra: (frame: number) => { position: V3; yaw: number; joints: Joints },
+  frame: number,
+  fps: number,
+  janela = 16,
+): Secondary {
+  const agora = amostra(frame);
+  const fx = Math.sin(agora.yaw);
+  const fz = Math.cos(agora.yaw);
+  const sinais = (m: { position: V3; yaw: number; joints: Joints }) => [
+    m.position[0] * fx + m.position[2] * fz, // para a frente
+    m.position[1], // sobe/desce
+    m.yaw + m.joints.headYaw, // giro da cabeça no mundo
+    m.joints.headPitch + m.joints.rootPitch,
+    m.yaw,
+  ];
+  const hist = Array.from({ length: janela + 1 }, (_, k) => sinais(k === 0 ? agora : amostra(frame - k)));
+  const atraso = [0, 0, 0, 0, 0];
+  for (let k = 0; k < janela; k++) {
+    const falta = 1 - spring({ frame: k, fps, config: { damping: 7, stiffness: 140, mass: 0.55 } });
+    for (let c = 0; c < atraso.length; c++) atraso[c] += (hist[k][c] - hist[k + 1][c]) * falta;
+  }
+  const [frente, sobe, giroCabeca, pitchCabeca, giro] = atraso;
+  const lim = (v: number, m: number) => Math.max(-m, Math.min(m, v));
+  return {
+    hairPitch: lim(-frente * 0.5 + sobe * 0.9 - pitchCabeca * 0.35, 0.22),
+    hairRoll: lim(giroCabeca * 0.3, 0.18),
+    clothPitch: lim(-frente * 0.32 + sobe * 0.6, 0.16),
+    clothRoll: lim(giro * 0.22, 0.12),
+  };
+}
+
 /* ───────────────────────── Componentes ───────────────────────── */
 
-const Parte: React.FC<{ peca: Peca; mats: { base: THREE.Material; capa: THREE.Material }; y: number }> = ({ peca, mats, y }) => (
+const Parte: React.FC<{ peca: Peca; mats: { base: THREE.Material; capa: THREE.Material }; y: number; sombra?: boolean; base?: THREE.Material }> = ({
+  peca,
+  mats,
+  y,
+  sombra = true,
+  base,
+}) => (
   <group position={[0, y, 0]}>
-    <mesh geometry={peca.base} material={mats.base} castShadow receiveShadow />
-    <mesh geometry={peca.capa} material={mats.capa} castShadow />
+    <mesh geometry={peca.base} material={base ?? mats.base} castShadow={sombra} receiveShadow />
+    <mesh geometry={peca.capa} material={mats.capa} castShadow={sombra} />
   </group>
 );
+
+/** Braço ou perna com junta no meio (cotovelo/joelho). `dobra` > 0: cotovelo para a frente, joelho para trás. */
+const ParteDupla: React.FC<{
+  membro: Membro;
+  mats: { base: THREE.Material; capa: THREE.Material };
+  posicao: V3;
+  pitch: number;
+  roll: number;
+  dobra: number;
+  joelho: boolean;
+  sombra: boolean;
+}> = ({ membro, mats, posicao, pitch, roll, dobra, joelho, sombra }) => {
+  // o ombro gira 2px abaixo do topo do braço; o quadril, no topo da perna
+  const acima = joelho ? 0 : 2 * PX;
+  return (
+  <group position={posicao} rotation={[-pitch, 0, roll]}>
+    <Parte peca={membro.sup} mats={mats} y={acima - 3 * PX} sombra={sombra} />
+    <group position={[0, acima - 6 * PX, 0]} rotation={[joelho ? dobra : -dobra, 0, 0]}>
+      <Parte peca={membro.inf} mats={mats} y={-3 * PX} sombra={sombra} />
+    </group>
+  </group>
+  );
+};
+
+/** Sombra de contato macia sob os pés (gerada uma vez). */
+let texturaDeContato: THREE.Texture | null = null;
+function sombraDeContato(): THREE.Texture {
+  if (texturaDeContato) return texturaDeContato;
+  const tela = document.createElement("canvas");
+  tela.width = tela.height = 128;
+  const ctx = tela.getContext("2d")!;
+  const g = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+  g.addColorStop(0, "rgba(0,0,0,1)");
+  g.addColorStop(0.35, "rgba(0,0,0,0.75)");
+  g.addColorStop(0.7, "rgba(0,0,0,0.25)");
+  g.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, 128, 128);
+  texturaDeContato = new THREE.CanvasTexture(tela);
+  return texturaDeContato;
+}
+const geoContato = (() => {
+  const g = new THREE.PlaneGeometry(1, 1);
+  g.rotateX(-Math.PI / 2);
+  return g;
+})();
+const matsDeContato = new Map<number, THREE.MeshBasicMaterial>();
+function materialDeContato(forca: number): THREE.MeshBasicMaterial {
+  const k = Math.round(forca * 20) / 20;
+  let m = matsDeContato.get(k);
+  if (!m) {
+    m = new THREE.MeshBasicMaterial({ map: sombraDeContato(), transparent: true, opacity: k, depthWrite: false, fog: true });
+    m.polygonOffset = true;
+    m.polygonOffsetFactor = -2;
+    matsDeContato.set(k, m);
+  }
+  return m;
+}
+
+/** Semente estável por skin (cada personagem pisca e respira no seu ritmo). */
+const semente = (texto: string) => {
+  let h = 2166136261;
+  for (let i = 0; i < texto.length; i++) h = Math.imul(h ^ texto.charCodeAt(i), 16777619);
+  return (h >>> 0) / 4294967296;
+};
+
+/** Fechado agora? Piscadas a cada 2,6–4,6 s, de 4 quadros, às vezes em dupla. */
+function piscandoNo(frame: number, fps: number, s: number): boolean {
+  let t = s * 2.4;
+  let n = 0;
+  const agora = frame / fps;
+  while (t <= agora + 0.2 && n < 400) {
+    const inicio = t;
+    const dupla = semente(`${s}:${n}`) < 0.18;
+    for (const extra of dupla ? [0, 0.28] : [0]) {
+      const q = (agora - inicio - extra) * fps;
+      if (q >= 0 && q < 4) return q >= 0.5 && q < 3.5;
+    }
+    t += 2.6 + semente(`${n}:${s}`) * 2;
+    n++;
+  }
+  return false;
+}
 
 export type VoxelCharacterProps = {
   /** caminho dentro de public/, ex.: voxel-assets/entity/player/wide/steve.png */
@@ -385,6 +576,21 @@ export type VoxelCharacterProps = {
   /** quadro em que a pose atual começou */
   poseStartFrame?: number;
   bpm?: number;
+  /** 1 = sólido; abaixo disso o personagem fica translúcido (some na neblina). 0 = não desenha. */
+  opacity?: number;
+  /** respira, pisca e inclina a cabeça para onde olha (padrão: sim) */
+  alive?: boolean;
+  /** atraso de cabelo e roupa (veja `secondaryMotion`) */
+  secondary?: Secondary;
+  /** multiplica a cor da skin (ex.: "#15151c" = vulto escuro) */
+  tint?: string;
+  /** luz própria (silhueta fantasma); com Bloom, ~1 já brilha */
+  glow?: number;
+  /** força da sombra de contato sob os pés (0 = sem); `ground` = y do chão (padrão: o dos pés) */
+  contactShadow?: number;
+  ground?: number;
+  /** visual fofo: cabeça maior (proporção chibi) e bochechas rosadas */
+  cute?: boolean;
 };
 
 const SOLO: StageAnchors = {
@@ -404,11 +610,30 @@ export const VoxelCharacter: React.FC<VoxelCharacterProps> = ({
   previousPose,
   poseStartFrame = 0,
   bpm = 100,
+  opacity = 1,
+  alive = true,
+  secondary = SEM_BALANCO,
+  contactShadow = 0.55,
+  ground,
+  tint,
+  glow = 0,
+  cute = false,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const pecas = pecasDe(model ?? modeloDaSkin(skinPath));
-  const mats = useMemo(() => materiaisDe(skinPath), [skinPath]);
+  const solidos = useMemo(() => materiaisDe(skinPath, cute), [skinPath, cute]);
+  const sumindo = opacity < 0.999;
+  const variante = sumindo || tint !== undefined || glow > 0;
+  const mats = variante ? materiaisVariante(skinPath, sumindo, tint, glow, cute) : solidos;
+  const cabecao = cute ? 1.3 : 1;
+  if (variante) {
+    const m = mats as ReturnType<typeof materiaisVariante>;
+    m.base.opacity = m.capa.opacity = Math.max(0, opacity);
+    if (glow > 0) m.base.emissiveIntensity = m.capa.emissiveIntensity = glow;
+  }
+  // translúcido demais não projeta sombra (a sombra sumiria depois do corpo)
+  const sombra = opacity > 0.45;
 
   let j = joints;
   let pos = position;
@@ -421,26 +646,95 @@ export const VoxelCharacter: React.FC<VoxelCharacterProps> = ({
     pos = [position[0], position[1] + mix(de.position[1], atual.position[1], k), position[2]];
   }
 
+  if (opacity <= 0.001) return null;
+
+  // micro-animações: respiração, piscada, cabeça que acompanha o olhar
+  const s = semente(skinPath);
+  const t = frame / fps;
+  const respira = alive ? Math.sin((t / 3.4) * Math.PI * 2 + s * 6.28) : 0;
+  const peito = 1 + respira * 0.014;
+  const sobePeito = respira * 0.012 * 12 * PX;
+  const fechado = alive && !variante && piscandoNo(frame, fps, s);
+  const rollCabeca = j.headRoll + (alive ? j.headYaw * 0.14 + Math.sin(t * 0.7 + s * 9) * 0.018 : 0);
+  const pitchCabeca = j.headPitch + (alive ? respira * 0.012 : 0);
+
   const ombro = (4 + pecas.braco / 2) * PX;
+  const chao = ground ?? position[1];
+  const contato = contactShadow * Math.max(0, opacity) * Math.max(0, 1 - Math.max(0, pos[1] - chao) / 1.2);
   return (
-    <group position={pos} rotation={[j.rootPitch, yaw, 0, "YXZ"]} scale={[scale, scale * j.stretch, scale]}>
-      <group position={[0, 24 * PX, 0]} rotation={[-j.headPitch, j.headYaw, j.headRoll, "YXZ"]}>
-        <Parte peca={pecas.cabeca} mats={mats} y={4 * PX} />
+    <>
+      <group position={pos} rotation={[j.rootPitch, yaw, 0, "YXZ"]} scale={[scale, scale * j.stretch, scale]}>
+        {/* tronco: pivô na cintura (respira e curva a partir dela) */}
+        <group position={[0, 12 * PX, 0]} rotation={[j.spinePitch ?? 0, 0, 0]}>
+          <group position={[0, 12 * PX + sobePeito, 0]} rotation={[-pitchCabeca, j.headYaw, rollCabeca, "YXZ"]} scale={cabecao}>
+            <group position={[0, 4 * PX, 0]}>
+              <mesh geometry={pecas.cabeca.base} material={fechado ? solidos.piscando : mats.base} castShadow={sombra} receiveShadow />
+            </group>
+            {/* cabelo/chapéu (camada externa) balança a partir da nuca */}
+            <group position={[0, 8 * PX, -4 * PX]} rotation={[secondary.hairPitch, 0, secondary.hairRoll]}>
+              <mesh geometry={pecas.cabeca.capa} material={mats.capa} position={[0, -4 * PX, 4 * PX]} castShadow={sombra} />
+            </group>
+          </group>
+          <group scale={[peito, 1 + respira * 0.008, 1 + respira * 0.02]}>
+            <mesh geometry={pecas.tronco.base} material={mats.base} position={[0, 6 * PX, 0]} castShadow={sombra} receiveShadow />
+          </group>
+          {/* roupa (camada externa do tronco) balança a partir dos ombros */}
+          <group position={[0, 12 * PX, 0]} rotation={[secondary.clothPitch, 0, secondary.clothRoll]}>
+            <mesh geometry={pecas.tronco.capa} material={mats.capa} position={[0, -6 * PX, 0]} scale={[peito, 1, 1 + respira * 0.02]} castShadow={sombra} />
+          </group>
+          <ParteDupla
+            membro={pecas.bracoD}
+            mats={mats}
+            posicao={[-ombro, 10 * PX + sobePeito, 0]}
+            pitch={j.armRPitch}
+            roll={-j.armRRoll}
+            dobra={j.armRBend ?? 0}
+            joelho={false}
+            sombra={sombra}
+          />
+          <ParteDupla
+            membro={pecas.bracoE}
+            mats={mats}
+            posicao={[ombro, 10 * PX + sobePeito, 0]}
+            pitch={j.armLPitch}
+            roll={j.armLRoll}
+            dobra={j.armLBend ?? 0}
+            joelho={false}
+            sombra={sombra}
+          />
+        </group>
+        <ParteDupla
+          membro={pecas.pernaD}
+          mats={mats}
+          posicao={[-2 * PX, 12 * PX, 0]}
+          pitch={j.legRPitch}
+          roll={-j.legRRoll}
+          dobra={j.legRBend ?? 0}
+          joelho
+          sombra={sombra}
+        />
+        <ParteDupla
+          membro={pecas.pernaE}
+          mats={mats}
+          posicao={[2 * PX, 12 * PX, 0]}
+          pitch={j.legLPitch}
+          roll={j.legLRoll}
+          dobra={j.legLBend ?? 0}
+          joelho
+          sombra={sombra}
+        />
       </group>
-      <Parte peca={pecas.tronco} mats={mats} y={18 * PX} />
-      <group position={[-ombro, 22 * PX, 0]} rotation={[-j.armRPitch, 0, -j.armRRoll]}>
-        <Parte peca={pecas.bracoD} mats={mats} y={-4 * PX} />
-      </group>
-      <group position={[ombro, 22 * PX, 0]} rotation={[-j.armLPitch, 0, j.armLRoll]}>
-        <Parte peca={pecas.bracoE} mats={mats} y={-4 * PX} />
-      </group>
-      <group position={[-2 * PX, 12 * PX, 0]} rotation={[-j.legRPitch, 0, -j.legRRoll]}>
-        <Parte peca={pecas.pernaD} mats={mats} y={-6 * PX} />
-      </group>
-      <group position={[2 * PX, 12 * PX, 0]} rotation={[-j.legLPitch, 0, j.legLRoll]}>
-        <Parte peca={pecas.pernaE} mats={mats} y={-6 * PX} />
-      </group>
-    </group>
+      {contato > 0.02 ? (
+        <mesh
+          geometry={geoContato}
+          material={materialDeContato(contato)}
+          position={[pos[0], chao + 0.012, pos[2]]}
+          rotation={[0, yaw, 0]}
+          scale={[0.95 * scale, 1, 0.72 * scale]}
+          renderOrder={-1}
+        />
+      ) : null}
+    </>
   );
 };
 

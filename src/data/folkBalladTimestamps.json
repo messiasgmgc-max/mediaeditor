@@ -1,0 +1,927 @@
+{
+ "audio": "music/clip_final.mp3",
+ "fps": 30,
+ "durationSec": 53.5,
+ "durationInFrames": 1605,
+ "model": "medium.en",
+ "method": "faster-whisper (2 passadas: áudio inteiro + filtro de voz) com tempo por palavra, alinhado à letra fornecida; ataque da voz no envelope 250-4000 Hz quando o começo veio esticado | frases 1-12 da passada anterior (mesmo trecho de áudio, com refino de ataque); 13-17 da passada sobre clip_final.mp3",
+ "phrases": [
+  {
+   "id": 1,
+   "text": "THERE'S BLOOD ON THE SIDE OF THE MOUNTAIN",
+   "startSec": 0.0,
+   "endSec": 2.54,
+   "startFrame": 0,
+   "endFrame": 76,
+   "heardWords": 8,
+   "words": [
+    {
+     "word": "THERE'S",
+     "startSec": 0.0,
+     "endSec": 0.3,
+     "startFrame": 0,
+     "endFrame": 9,
+     "source": "whisper"
+    },
+    {
+     "word": "BLOOD",
+     "startSec": 0.3,
+     "endSec": 0.6,
+     "startFrame": 9,
+     "endFrame": 18,
+     "source": "whisper x2"
+    },
+    {
+     "word": "ON",
+     "startSec": 0.6,
+     "endSec": 0.86,
+     "startFrame": 18,
+     "endFrame": 26,
+     "source": "whisper x2"
+    },
+    {
+     "word": "THE",
+     "startSec": 0.86,
+     "endSec": 1.16,
+     "startFrame": 26,
+     "endFrame": 35,
+     "source": "whisper x2"
+    },
+    {
+     "word": "SIDE",
+     "startSec": 1.16,
+     "endSec": 1.46,
+     "startFrame": 35,
+     "endFrame": 44,
+     "source": "whisper x2"
+    },
+    {
+     "word": "OF",
+     "startSec": 1.46,
+     "endSec": 1.76,
+     "startFrame": 44,
+     "endFrame": 53,
+     "source": "whisper x2"
+    },
+    {
+     "word": "THE",
+     "startSec": 1.76,
+     "endSec": 2.02,
+     "startFrame": 53,
+     "endFrame": 61,
+     "source": "whisper x2"
+    },
+    {
+     "word": "MOUNTAIN",
+     "startSec": 2.02,
+     "endSec": 2.54,
+     "startFrame": 61,
+     "endFrame": 76,
+     "source": "whisper x2"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "text": "THERE'S WRITING ALL OVER THE WALL",
+   "startSec": 3.43,
+   "endSec": 5.88,
+   "startFrame": 103,
+   "endFrame": 176,
+   "heardWords": 6,
+   "words": [
+    {
+     "word": "THERE'S",
+     "startSec": 3.43,
+     "endSec": 3.66,
+     "startFrame": 103,
+     "endFrame": 110,
+     "source": "whisper + ataque no áudio"
+    },
+    {
+     "word": "WRITING",
+     "startSec": 3.66,
+     "endSec": 4.06,
+     "startFrame": 110,
+     "endFrame": 122,
+     "source": "whisper x2"
+    },
+    {
+     "word": "ALL",
+     "startSec": 4.1,
+     "endSec": 4.52,
+     "startFrame": 123,
+     "endFrame": 136,
+     "source": "whisper x2"
+    },
+    {
+     "word": "OVER",
+     "startSec": 4.52,
+     "endSec": 5.04,
+     "startFrame": 136,
+     "endFrame": 151,
+     "source": "whisper x2"
+    },
+    {
+     "word": "THE",
+     "startSec": 5.04,
+     "endSec": 5.44,
+     "startFrame": 151,
+     "endFrame": 163,
+     "source": "whisper x2"
+    },
+    {
+     "word": "WALL",
+     "startSec": 5.44,
+     "endSec": 5.88,
+     "startFrame": 163,
+     "endFrame": 176,
+     "source": "whisper x2"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "text": "SHADOWS OF US ARE STILL DANCIN'",
+   "startSec": 6.88,
+   "endSec": 9.34,
+   "startFrame": 206,
+   "endFrame": 280,
+   "heardWords": 6,
+   "words": [
+    {
+     "word": "SHADOWS",
+     "startSec": 6.88,
+     "endSec": 7.38,
+     "startFrame": 206,
+     "endFrame": 221,
+     "source": "whisper x2"
+    },
+    {
+     "word": "OF",
+     "startSec": 7.38,
+     "endSec": 7.9,
+     "startFrame": 221,
+     "endFrame": 237,
+     "source": "whisper x2"
+    },
+    {
+     "word": "US",
+     "startSec": 7.9,
+     "endSec": 8.12,
+     "startFrame": 237,
+     "endFrame": 244,
+     "source": "whisper x2"
+    },
+    {
+     "word": "ARE",
+     "startSec": 8.12,
+     "endSec": 8.32,
+     "startFrame": 244,
+     "endFrame": 250,
+     "source": "whisper x2"
+    },
+    {
+     "word": "STILL",
+     "startSec": 8.32,
+     "endSec": 8.64,
+     "startFrame": 250,
+     "endFrame": 259,
+     "source": "whisper x2"
+    },
+    {
+     "word": "DANCIN",
+     "startSec": 8.64,
+     "endSec": 9.34,
+     "startFrame": 259,
+     "endFrame": 280,
+     "source": "whisper x2"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "text": "IN EVERY ROOM AND EVERY HALL",
+   "startSec": 10.25,
+   "endSec": 12.68,
+   "startFrame": 308,
+   "endFrame": 380,
+   "heardWords": 6,
+   "words": [
+    {
+     "word": "IN",
+     "startSec": 10.25,
+     "endSec": 10.42,
+     "startFrame": 308,
+     "endFrame": 313,
+     "source": "whisper x2 + ataque no áudio"
+    },
+    {
+     "word": "EVERY",
+     "startSec": 10.42,
+     "endSec": 10.84,
+     "startFrame": 313,
+     "endFrame": 325,
+     "source": "whisper x2"
+    },
+    {
+     "word": "ROOM",
+     "startSec": 10.86,
+     "endSec": 11.24,
+     "startFrame": 326,
+     "endFrame": 337,
+     "source": "whisper x2"
+    },
+    {
+     "word": "AND",
+     "startSec": 11.24,
+     "endSec": 11.52,
+     "startFrame": 337,
+     "endFrame": 346,
+     "source": "whisper x2"
+    },
+    {
+     "word": "EVERY",
+     "startSec": 11.54,
+     "endSec": 12.0,
+     "startFrame": 346,
+     "endFrame": 360,
+     "source": "whisper x2"
+    },
+    {
+     "word": "HALL",
+     "startSec": 12.0,
+     "endSec": 12.68,
+     "startFrame": 360,
+     "endFrame": 380,
+     "source": "whisper x2"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "text": "THERE'S SNOW FALLIN' OVER THE CITY",
+   "startSec": 13.42,
+   "endSec": 16.09,
+   "startFrame": 403,
+   "endFrame": 483,
+   "heardWords": 6,
+   "words": [
+    {
+     "word": "THERE'S",
+     "startSec": 13.42,
+     "endSec": 13.84,
+     "startFrame": 403,
+     "endFrame": 415,
+     "source": "whisper"
+    },
+    {
+     "word": "SNOW",
+     "startSec": 13.84,
+     "endSec": 14.03,
+     "startFrame": 415,
+     "endFrame": 421,
+     "source": "whisper x2"
+    },
+    {
+     "word": "FALLIN",
+     "startSec": 14.06,
+     "endSec": 14.63,
+     "startFrame": 422,
+     "endFrame": 439,
+     "source": "whisper x2"
+    },
+    {
+     "word": "OVER",
+     "startSec": 14.63,
+     "endSec": 15.11,
+     "startFrame": 439,
+     "endFrame": 453,
+     "source": "whisper x2"
+    },
+    {
+     "word": "THE",
+     "startSec": 15.16,
+     "endSec": 15.47,
+     "startFrame": 455,
+     "endFrame": 464,
+     "source": "whisper x2"
+    },
+    {
+     "word": "CITY",
+     "startSec": 15.48,
+     "endSec": 16.09,
+     "startFrame": 464,
+     "endFrame": 483,
+     "source": "whisper x2"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "text": "YOU THOUGHT THAT IT WOULD WASH AWAY",
+   "startSec": 17.02,
+   "endSec": 19.26,
+   "startFrame": 511,
+   "endFrame": 578,
+   "heardWords": 7,
+   "words": [
+    {
+     "word": "YOU",
+     "startSec": 17.02,
+     "endSec": 17.16,
+     "startFrame": 511,
+     "endFrame": 515,
+     "source": "whisper x2"
+    },
+    {
+     "word": "THOUGHT",
+     "startSec": 17.16,
+     "endSec": 17.46,
+     "startFrame": 515,
+     "endFrame": 524,
+     "source": "whisper x2"
+    },
+    {
+     "word": "THAT",
+     "startSec": 17.46,
+     "endSec": 17.8,
+     "startFrame": 524,
+     "endFrame": 534,
+     "source": "whisper x2"
+    },
+    {
+     "word": "IT",
+     "startSec": 17.8,
+     "endSec": 18.0,
+     "startFrame": 534,
+     "endFrame": 540,
+     "source": "whisper x2"
+    },
+    {
+     "word": "WOULD",
+     "startSec": 18.0,
+     "endSec": 18.24,
+     "startFrame": 540,
+     "endFrame": 547,
+     "source": "whisper x2"
+    },
+    {
+     "word": "WASH",
+     "startSec": 18.24,
+     "endSec": 18.64,
+     "startFrame": 547,
+     "endFrame": 559,
+     "source": "whisper x2"
+    },
+    {
+     "word": "AWAY",
+     "startSec": 18.66,
+     "endSec": 19.26,
+     "startFrame": 560,
+     "endFrame": 578,
+     "source": "whisper x2"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "text": "THE BITTER TASTE OF MY FURY",
+   "startSec": 20.45,
+   "endSec": 22.89,
+   "startFrame": 614,
+   "endFrame": 687,
+   "heardWords": 6,
+   "words": [
+    {
+     "word": "THE",
+     "startSec": 20.45,
+     "endSec": 20.77,
+     "startFrame": 614,
+     "endFrame": 623,
+     "source": "whisper x2"
+    },
+    {
+     "word": "BITTER",
+     "startSec": 20.77,
+     "endSec": 21.37,
+     "startFrame": 623,
+     "endFrame": 641,
+     "source": "whisper x2"
+    },
+    {
+     "word": "TASTE",
+     "startSec": 21.37,
+     "endSec": 21.65,
+     "startFrame": 641,
+     "endFrame": 650,
+     "source": "whisper x2"
+    },
+    {
+     "word": "OF",
+     "startSec": 21.66,
+     "endSec": 22.03,
+     "startFrame": 650,
+     "endFrame": 661,
+     "source": "whisper x2"
+    },
+    {
+     "word": "MY",
+     "startSec": 22.03,
+     "endSec": 22.33,
+     "startFrame": 661,
+     "endFrame": 670,
+     "source": "whisper x2"
+    },
+    {
+     "word": "FURY",
+     "startSec": 22.38,
+     "endSec": 22.89,
+     "startFrame": 671,
+     "endFrame": 687,
+     "source": "whisper x2"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "text": "AND ALL OF THE MESSES YOU MADE",
+   "startSec": 23.7,
+   "endSec": 26.1,
+   "startFrame": 711,
+   "endFrame": 783,
+   "heardWords": 7,
+   "words": [
+    {
+     "word": "AND",
+     "startSec": 23.7,
+     "endSec": 23.9,
+     "startFrame": 711,
+     "endFrame": 717,
+     "source": "whisper + ataque no áudio"
+    },
+    {
+     "word": "ALL",
+     "startSec": 23.9,
+     "endSec": 24.22,
+     "startFrame": 717,
+     "endFrame": 727,
+     "source": "whisper x2"
+    },
+    {
+     "word": "OF",
+     "startSec": 24.22,
+     "endSec": 24.54,
+     "startFrame": 727,
+     "endFrame": 736,
+     "source": "whisper x2"
+    },
+    {
+     "word": "THE",
+     "startSec": 24.54,
+     "endSec": 24.84,
+     "startFrame": 736,
+     "endFrame": 745,
+     "source": "whisper x2"
+    },
+    {
+     "word": "MESSES",
+     "startSec": 24.84,
+     "endSec": 25.32,
+     "startFrame": 745,
+     "endFrame": 760,
+     "source": "whisper x2"
+    },
+    {
+     "word": "YOU",
+     "startSec": 25.32,
+     "endSec": 25.7,
+     "startFrame": 760,
+     "endFrame": 771,
+     "source": "whisper x2"
+    },
+    {
+     "word": "MADE",
+     "startSec": 25.7,
+     "endSec": 26.1,
+     "startFrame": 771,
+     "endFrame": 783,
+     "source": "whisper x2"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "text": "YEAH, YOU THINK THAT YOU GOT AWAY",
+   "startSec": 26.85,
+   "endSec": 29.6,
+   "startFrame": 806,
+   "endFrame": 888,
+   "heardWords": 7,
+   "words": [
+    {
+     "word": "YEAH",
+     "startSec": 26.85,
+     "endSec": 27.31,
+     "startFrame": 806,
+     "endFrame": 819,
+     "source": "whisper x2"
+    },
+    {
+     "word": "YOU",
+     "startSec": 27.33,
+     "endSec": 27.51,
+     "startFrame": 820,
+     "endFrame": 825,
+     "source": "whisper x2"
+    },
+    {
+     "word": "THINK",
+     "startSec": 27.52,
+     "endSec": 27.85,
+     "startFrame": 826,
+     "endFrame": 836,
+     "source": "whisper x2"
+    },
+    {
+     "word": "THAT",
+     "startSec": 27.92,
+     "endSec": 28.18,
+     "startFrame": 838,
+     "endFrame": 845,
+     "source": "whisper x2"
+    },
+    {
+     "word": "YOU",
+     "startSec": 28.18,
+     "endSec": 28.36,
+     "startFrame": 845,
+     "endFrame": 851,
+     "source": "whisper x2"
+    },
+    {
+     "word": "GOT",
+     "startSec": 28.36,
+     "endSec": 28.8,
+     "startFrame": 851,
+     "endFrame": 864,
+     "source": "whisper x2"
+    },
+    {
+     "word": "AWAY",
+     "startSec": 28.8,
+     "endSec": 29.6,
+     "startFrame": 864,
+     "endFrame": 888,
+     "source": "whisper x2"
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "text": "I'M IN THE TREES, I'M IN THE BREEZE",
+   "startSec": 30.48,
+   "endSec": 33.5,
+   "startFrame": 914,
+   "endFrame": 1005,
+   "heardWords": 8,
+   "words": [
+    {
+     "word": "I'M",
+     "startSec": 30.48,
+     "endSec": 30.8,
+     "startFrame": 914,
+     "endFrame": 924,
+     "source": "whisper x2"
+    },
+    {
+     "word": "IN",
+     "startSec": 30.82,
+     "endSec": 31.14,
+     "startFrame": 925,
+     "endFrame": 934,
+     "source": "whisper x2"
+    },
+    {
+     "word": "THE",
+     "startSec": 31.14,
+     "endSec": 31.36,
+     "startFrame": 934,
+     "endFrame": 941,
+     "source": "whisper x2"
+    },
+    {
+     "word": "TREES",
+     "startSec": 31.36,
+     "endSec": 31.78,
+     "startFrame": 941,
+     "endFrame": 953,
+     "source": "whisper x2"
+    },
+    {
+     "word": "I'M",
+     "startSec": 32.06,
+     "endSec": 32.3,
+     "startFrame": 962,
+     "endFrame": 969,
+     "source": "whisper x2"
+    },
+    {
+     "word": "IN",
+     "startSec": 32.32,
+     "endSec": 32.82,
+     "startFrame": 970,
+     "endFrame": 985,
+     "source": "whisper x2"
+    },
+    {
+     "word": "THE",
+     "startSec": 32.82,
+     "endSec": 33.06,
+     "startFrame": 985,
+     "endFrame": 992,
+     "source": "whisper x2"
+    },
+    {
+     "word": "BREEZE",
+     "startSec": 33.06,
+     "endSec": 33.5,
+     "startFrame": 992,
+     "endFrame": 1005,
+     "source": "whisper x2"
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "text": "MY FOOTSTEPS ON THE GROUND",
+   "startSec": 33.58,
+   "endSec": 36.08,
+   "startFrame": 1007,
+   "endFrame": 1082,
+   "heardWords": 5,
+   "words": [
+    {
+     "word": "MY",
+     "startSec": 33.58,
+     "endSec": 33.98,
+     "startFrame": 1007,
+     "endFrame": 1019,
+     "source": "whisper x2"
+    },
+    {
+     "word": "FOOTSTEPS",
+     "startSec": 34.0,
+     "endSec": 34.58,
+     "startFrame": 1020,
+     "endFrame": 1037,
+     "source": "whisper x2"
+    },
+    {
+     "word": "ON",
+     "startSec": 34.6,
+     "endSec": 35.32,
+     "startFrame": 1038,
+     "endFrame": 1060,
+     "source": "whisper x2"
+    },
+    {
+     "word": "THE",
+     "startSec": 35.32,
+     "endSec": 35.62,
+     "startFrame": 1060,
+     "endFrame": 1069,
+     "source": "whisper x2"
+    },
+    {
+     "word": "GROUND",
+     "startSec": 35.62,
+     "endSec": 36.08,
+     "startFrame": 1069,
+     "endFrame": 1082,
+     "source": "whisper x2"
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "text": "YOU'LL SEE MY FACE IN EVERY PLACE",
+   "startSec": 36.86,
+   "endSec": 40.32,
+   "startFrame": 1106,
+   "endFrame": 1210,
+   "heardWords": 7,
+   "words": [
+    {
+     "word": "YOU'LL",
+     "startSec": 36.86,
+     "endSec": 37.3,
+     "startFrame": 1106,
+     "endFrame": 1119,
+     "source": "whisper x2"
+    },
+    {
+     "word": "SEE",
+     "startSec": 37.32,
+     "endSec": 37.58,
+     "startFrame": 1120,
+     "endFrame": 1127,
+     "source": "whisper x2"
+    },
+    {
+     "word": "MY",
+     "startSec": 37.58,
+     "endSec": 37.96,
+     "startFrame": 1127,
+     "endFrame": 1139,
+     "source": "whisper x2"
+    },
+    {
+     "word": "FACE",
+     "startSec": 37.96,
+     "endSec": 38.66,
+     "startFrame": 1139,
+     "endFrame": 1160,
+     "source": "whisper x2"
+    },
+    {
+     "word": "IN",
+     "startSec": 38.68,
+     "endSec": 38.98,
+     "startFrame": 1160,
+     "endFrame": 1169,
+     "source": "whisper x2"
+    },
+    {
+     "word": "EVERY",
+     "startSec": 38.98,
+     "endSec": 39.52,
+     "startFrame": 1169,
+     "endFrame": 1186,
+     "source": "whisper x2"
+    },
+    {
+     "word": "PLACE",
+     "startSec": 39.52,
+     "endSec": 40.32,
+     "startFrame": 1186,
+     "endFrame": 1210,
+     "source": "whisper x2"
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "text": "YOU CAN",
+   "sung": "BUT YOU",
+   "startSec": 40.32,
+   "endSec": 40.87,
+   "startFrame": 1210,
+   "endFrame": 1226,
+   "heardWords": 2,
+   "words": [
+    {
+     "word": "BUT",
+     "startSec": 40.32,
+     "endSec": 40.55,
+     "startFrame": 1210,
+     "endFrame": 1216,
+     "source": "whisper x2"
+    },
+    {
+     "word": "YOU",
+     "startSec": 40.6,
+     "endSec": 40.87,
+     "startFrame": 1218,
+     "endFrame": 1226,
+     "source": "whisper x2"
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "text": "YOU CAN'T",
+   "sung": "CAN'T",
+   "startSec": 40.88,
+   "endSec": 41.67,
+   "startFrame": 1226,
+   "endFrame": 1250,
+   "heardWords": 1,
+   "words": [
+    {
+     "word": "CAN'T",
+     "startSec": 40.88,
+     "endSec": 41.67,
+     "startFrame": 1226,
+     "endFrame": 1250,
+     "source": "whisper x2"
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "text": "CATCH ME",
+   "startSec": 41.7,
+   "endSec": 42.35,
+   "startFrame": 1251,
+   "endFrame": 1270,
+   "heardWords": 2,
+   "words": [
+    {
+     "word": "CATCH",
+     "startSec": 41.7,
+     "endSec": 42.07,
+     "startFrame": 1251,
+     "endFrame": 1262,
+     "source": "whisper x2"
+    },
+    {
+     "word": "ME",
+     "startSec": 42.07,
+     "endSec": 42.35,
+     "startFrame": 1262,
+     "endFrame": 1270,
+     "source": "whisper x2"
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "text": "NOW",
+   "startSec": 42.36,
+   "endSec": 43.11,
+   "startFrame": 1271,
+   "endFrame": 1293,
+   "heardWords": 1,
+   "words": [
+    {
+     "word": "NOW",
+     "startSec": 42.36,
+     "endSec": 43.11,
+     "startFrame": 1271,
+     "endFrame": 1293,
+     "source": "whisper x2"
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "text": "NOW YOU CAN'T CATCH ME NOW",
+   "startSec": 43.88,
+   "endSec": 48.1,
+   "startFrame": 1316,
+   "endFrame": 1443,
+   "heardWords": 6,
+   "words": [
+    {
+     "word": "NOW",
+     "startSec": 43.88,
+     "endSec": 44.22,
+     "startFrame": 1316,
+     "endFrame": 1327,
+     "source": "whisper x2"
+    },
+    {
+     "word": "YOU",
+     "startSec": 44.4,
+     "endSec": 44.5,
+     "startFrame": 1332,
+     "endFrame": 1335,
+     "source": "whisper x2"
+    },
+    {
+     "word": "CAN'T",
+     "startSec": 44.44,
+     "endSec": 45.94,
+     "startFrame": 1333,
+     "endFrame": 1378,
+     "source": "whisper x2"
+    },
+    {
+     "word": "CATCH",
+     "startSec": 45.94,
+     "endSec": 46.6,
+     "startFrame": 1378,
+     "endFrame": 1398,
+     "source": "whisper x2"
+    },
+    {
+     "word": "ME",
+     "startSec": 46.6,
+     "endSec": 47.2,
+     "startFrame": 1398,
+     "endFrame": 1416,
+     "source": "whisper x2"
+    },
+    {
+     "word": "NOW",
+     "startSec": 47.34,
+     "endSec": 48.1,
+     "startFrame": 1420,
+     "endFrame": 1443,
+     "source": "whisper x2"
+    }
+   ]
+  }
+ ]
+}

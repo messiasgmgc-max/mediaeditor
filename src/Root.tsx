@@ -37,6 +37,7 @@ import {
   calcularVoxelLyric,
 } from "./compositions/VoxelLyric";
 import { SkinPreview } from "./compositions/SkinPreview";
+import { FolkBalladClip, FOLK_BALLAD_FPS, FOLK_BALLAD_FRAMES } from "./compositions/FolkBalladClip";
 
 /** Clipe de letra em blocos: mesma composição nos três formatos. */
 const FORMATOS_CLIPE = [
@@ -48,6 +49,22 @@ const FORMATOS_CLIPE = [
 export const RemotionRoot: React.FC = () => {
   return (
     <>
+      <Composition
+        id="FolkBalladClip"
+        component={FolkBalladClip}
+        durationInFrames={FOLK_BALLAD_FRAMES}
+        fps={FOLK_BALLAD_FPS}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="FolkBalladClipTikTok"
+        component={FolkBalladClip}
+        durationInFrames={FOLK_BALLAD_FRAMES}
+        fps={FOLK_BALLAD_FPS}
+        width={1080}
+        height={1920}
+      />
       <Composition
         id="SkinPreview"
         component={SkinPreview}

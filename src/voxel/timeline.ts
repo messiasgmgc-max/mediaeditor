@@ -53,18 +53,26 @@ const RECEITAS: Record<string, Receita> = {
   cherry_island: { environmentPreset: "cherry_island", pose: "sitting_swing", cameraPreset: "orbit" },
   aquarium_underwater: { environmentPreset: "aquarium_underwater", pose: "walking_holding_hands", cameraPreset: "orbit" },
   diorama_rooms: { environmentPreset: "diorama_rooms", pose: "sitting_swing", cameraPreset: "vertical_pan", room: 1 },
+  golden_lake: { environmentPreset: "golden_lake", pose: "sitting_swing", cameraPreset: "orbit" },
+  stone_ruins: { environmentPreset: "stone_ruins", pose: "looking_at_each_other", cameraPreset: "close_up" },
+  rain_forest: { environmentPreset: "rain_forest", pose: "walking_holding_hands", cameraPreset: "orbit" },
+  misty_hill: { environmentPreset: "misty_hill", pose: "idle", cameraPreset: "orbit" },
 };
 
 /** Blocos das letras que combinam com cada cenário. */
-const TEXTURAS_DO_CENARIO: Record<EnvironmentPreset, string[]> = {
+const TEXTURAS_DO_CENARIO: Partial<Record<EnvironmentPreset, string[]>> = {
   sunset_lake: [bloco("white_wool"), bloco("yellow_wool"), bloco("oak_planks"), bloco("pink_wool")],
   snow_aurora: [bloco("white_wool"), bloco("light_blue_wool"), bloco("yellow_wool"), bloco("prismarine")],
   cherry_island: [bloco("white_wool"), bloco("pink_wool"), bloco("yellow_wool"), bloco("light_blue_wool")],
   aquarium_underwater: [bloco("white_wool"), bloco("prismarine"), bloco("yellow_wool"), bloco("light_blue_wool")],
   diorama_rooms: [bloco("oak_planks"), bloco("pink_wool"), bloco("light_blue_wool"), bloco("yellow_wool")],
+  golden_lake: [bloco("red_concrete"), bloco("moss_block"), bloco("yellow_wool"), bloco("white_wool")],
+  stone_ruins: [bloco("gold_block"), bloco("polished_blackstone"), bloco("white_wool"), bloco("yellow_wool")],
+  rain_forest: [bloco("prismarine"), bloco("sea_lantern"), bloco("white_wool"), bloco("light_blue_wool")],
+  misty_hill: [bloco("cherry_leaves"), bloco("oak_planks"), bloco("white_wool"), bloco("yellow_wool")],
 };
 
-export const lyricTexturesFor = (preset: EnvironmentPreset) => TEXTURAS_DO_CENARIO[preset];
+export const lyricTexturesFor = (preset: EnvironmentPreset) => TEXTURAS_DO_CENARIO[preset] ?? TEXTURAS_DO_CENARIO.sunset_lake!;
 
 function versosDaCena(cena: Cena, fps: number, fimDaCena: number): Lyric3D[] {
   return cena.linhas.map((linha, i) => {
@@ -147,7 +155,7 @@ export function timelineAssets(timeline: VoxelTimeline): string[] {
       timeline.scenes.flatMap((s) => [
         s.character1Skin,
         s.character2Skin,
-        ...TEXTURAS_DO_CENARIO[s.environmentPreset],
+        ...lyricTexturesFor(s.environmentPreset),
         ...lyricAssets(s.lyrics3D, DEFAULT_LYRIC_TEXTURES),
       ]),
     ),
