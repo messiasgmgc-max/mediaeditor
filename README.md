@@ -90,7 +90,6 @@ mediaeditor/
 ├── public/
 │   ├── sfx_analog/                   # Pack de SFX orgânicos pronto para uso
 │   └── sfx/                          # Pack de SFX rápidos de UI/motion
-├── .agent/skills/video-editor-pro/   # Skill pronta para agentes Antigravity
 └── scripts/serve-site.mjs            # Servidor local zero-dependência do site
 ```
 
@@ -196,14 +195,6 @@ uv run --project pipeline python pipeline/process_voice.py \
 uv run --project pipeline python pipeline/sanitize_screens.py \
   --input raw.png --output clean.png --region 220,10,180,44 --sigma 12
 ```
-
----
-
-## 🤖 Integração Direta com Antigravity
-
-Este repositório já inclui a skill completa em [`.agent/skills/video-editor-pro/SKILL.md`](./.agent/skills/video-editor-pro/SKILL.md). Basta abrir o projeto como workspace (ou clonar em qualquer máquina) e pedir diretamente ao agente:
-
-> *"Crie uma apresentação 16:9 e 9:16 do meu sistema com Liquid Glass 3D, iPhone 3D, áudio masterizado e SFX analógicos."*
 
 ---
 
